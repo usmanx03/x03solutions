@@ -1,0 +1,2630 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>
+      X03 Solutions | Custom Software Engineering and Workflow Automation
+    </title>
+    <meta
+      name="description"
+      content="X03 Solutions designs custom internal platforms, cleans fragmented operations, and integrates workflow automation and AI agents for long-term reliability." />
+
+    <!-- Typography: IBM Plex Sans for primary UI/display and IBM Plex Mono strictly for technical blueprint readouts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet" />
+
+    <style>
+      /* ==========================================================================
+       CENTRALIZED THEME PALETTE
+       Adjust any color token below to tune the site's blue architectural system.
+       ========================================================================== */
+      :root {
+        /* Core Dark Navy Surfaces */
+        --navy-deepest: #06101e; /* Darkest architectural background */
+        --navy-primary: #0b192e; /* Primary dark section surface */
+        --navy-elevated: #112440; /* Elevated dark cells and inactive dark tabs */
+        --navy-hover: #183257; /* Hover state for dark surfaces */
+        --navy-wash: rgba(
+          8,
+          22,
+          44,
+          0.8
+        ); /* Bluish photographic overlay wash */
+        --navy-wash-strong: rgba(
+          6,
+          16,
+          32,
+          0.88
+        ); /* Deeper overlay for legibility */
+
+        /* Sapphire Brand Accents */
+        --sapphire-primary: #1d4ed8; /* Primary brand royal sapphire */
+        --sapphire-bright: #2563eb; /* Interactive hover royal sapphire */
+        --sapphire-dark: #163aa3; /* Deeper pressed or secondary accent */
+        --sapphire-tint: rgba(
+          29,
+          78,
+          216,
+          0.16
+        ); /* Subtle blueprint tint on dark */
+
+        /* Light Architectural Surfaces */
+        --surface-white: #ffffff; /* Pure white card and panel surface */
+        --surface-ice: #f3f6fa; /* Crisp pale slate-ice section surface */
+        --surface-muted: #e9eff7; /* Soft muted cool gray-blue panel surface */
+        --surface-hover-light: #e2ebf6; /* Hover state on light interactive cells */
+
+        /* Collapsed 1px Hairline Grid Seams */
+        --grid-line-light: #c6d3e3; /* Crisp hairline seam on light sections */
+        --grid-line-dark: #213756; /* Crisp hairline seam on dark sections */
+        --grid-line-hero: #2f4b73; /* Subtle border on photographic dark sections */
+
+        /* Typography Inks */
+        --ink-primary: #0a1628; /* Primary dark heading and body ink */
+        --ink-secondary: #384b66; /* Secondary body prose ink */
+        --ink-muted: #586c88; /* Quiet supporting labels and roles */
+        --ink-on-dark: #ffffff; /* Primary white text on dark surfaces */
+        --ink-on-dark-soft: #d3dfee; /* Secondary light text on dark surfaces */
+        --ink-on-dark-muted: #92a8c6; /* Supporting muted text on dark surfaces */
+
+        /* Contact Button and Feedback States */
+        --btn-copy-bg: #12253f;
+        --btn-copy-border: #4a6b94;
+        --btn-copy-text: #eef4fc;
+        --btn-copy-hover-bg: #1d375c;
+        --status-success-bg: #083b2e;
+        --status-success-border: #34d399;
+        --status-success-text: #ecfdf5;
+        --status-warn-accent: #8a2c2c;
+        --status-ok-accent: #22c55e;
+
+        /* Shared Layout Geometry */
+        --container-max: 1220px;
+        --gutter: 24px;
+        --font-sans:
+          "IBM Plex Sans", -apple-system, BlinkMacSystemFont, "Segoe UI",
+          sans-serif;
+        --font-mono:
+          "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+      }
+
+      /* ==========================================================================
+       GLOBAL RESET & STRICT ARCHITECTURAL RULES
+       Zero border-radius everywhere. No transform/motion hover states.
+       ========================================================================== */
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+        border-radius: 0 !important;
+        margin: 0;
+        padding: 0;
+      }
+
+      html {
+        scroll-behavior: smooth;
+        font-size: 16px;
+        background-color: var(--navy-deepest);
+        color: var(--ink-primary);
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+      }
+
+      body {
+        font-family: var(--font-sans);
+        line-height: 1.55;
+        background-color: var(--surface-white);
+        color: var(--ink-primary);
+        overflow-x: hidden;
+      }
+
+      img {
+        display: block;
+        max-width: 100%;
+      }
+
+      button {
+        font-family: inherit;
+        cursor: pointer;
+        border: 0;
+        background: none;
+        color: inherit;
+      }
+
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+
+      button:focus-visible,
+      a:focus-visible {
+        outline: 2px solid var(--sapphire-bright);
+        outline-offset: -2px;
+      }
+
+      /* Shared 1220px Container Alignment */
+      .container {
+        width: 100%;
+        max-width: var(--container-max);
+        margin-left: auto;
+        margin-right: auto;
+      }
+
+      .section-pad {
+        padding: 88px var(--gutter);
+      }
+
+      /* Reusable Sharp Brand Plate on Dark Sections */
+      .brand-plate {
+        background-color: var(--surface-white);
+        padding: 10px 18px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        border: 1px solid var(--surface-white);
+      }
+
+      .brand-logo-img {
+        height: 30px;
+        width: auto;
+        object-fit: contain;
+      }
+
+      .brand-logo-svg {
+        height: 30px;
+        width: 150px;
+        display: none;
+      }
+
+      /* Shared Section Header Block (No mono eyebrows, no numbering) */
+      .section-head {
+        margin-bottom: 40px;
+        max-width: 780px;
+      }
+
+      .section-title {
+        font-size: clamp(1.85rem, 3.1vw, 2.65rem);
+        font-weight: 700;
+        line-height: 1.12;
+        letter-spacing: -0.025em;
+        margin-bottom: 14px;
+      }
+
+      .section-lead {
+        font-size: 1.0625rem;
+        line-height: 1.6;
+        font-weight: 400;
+      }
+
+      .section-light .section-title {
+        color: var(--ink-primary);
+      }
+
+      .section-light .section-lead {
+        color: var(--ink-secondary);
+      }
+
+      .section-dark .section-title {
+        color: var(--ink-on-dark);
+      }
+
+      .section-dark .section-lead {
+        color: var(--ink-on-dark-soft);
+      }
+
+      /* Collapsed 1px Hairline Grid Primitives */
+      .hairline-grid-light {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 1px;
+        background-color: var(--grid-line-light);
+        border: 1px solid var(--grid-line-light);
+      }
+
+      .hairline-grid-dark {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 1px;
+        background-color: var(--grid-line-dark);
+        border: 1px solid var(--grid-line-dark);
+      }
+
+      .span-1 {
+        grid-column: span 1;
+      }
+      .span-2 {
+        grid-column: span 2;
+      }
+      .span-4 {
+        grid-column: span 4;
+      }
+
+      /* ==========================================================================
+       SECTION 1: FULL-BLEED SIMPLIFIED HERO
+       ========================================================================== */
+      .hero-section {
+        position: relative;
+        min-height: 660px;
+        padding: 0 var(--gutter);
+        display: flex;
+        align-items: stretch;
+        background-color: var(--navy-deepest);
+        color: var(--ink-on-dark);
+        border-bottom: 1px solid var(--grid-line-dark);
+        overflow: hidden;
+      }
+
+      .hero-bg-photo {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: center;
+        filter: saturate(0.55) contrast(1.06);
+        z-index: 0;
+      }
+
+      .hero-wash {
+        position: absolute;
+        inset: 0;
+        z-index: 1;
+        background: linear-gradient(
+          115deg,
+          rgba(6, 16, 32, 0.94) 0%,
+          rgba(10, 27, 54, 0.84) 55%,
+          rgba(20, 52, 102, 0.72) 100%
+        );
+        backdrop-filter: blur(4px);
+        -webkit-backdrop-filter: blur(4px);
+      }
+
+      .hero-inner {
+        position: relative;
+        z-index: 2;
+        width: 100%;
+        padding: 44px 0 96px;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+      }
+
+      .hero-top {
+        margin-bottom: 84px;
+      }
+
+      .hero-content {
+        max-width: 740px;
+      }
+
+      .hero-title {
+        font-size: clamp(2.35rem, 4.8vw, 3.85rem);
+        font-weight: 700;
+        line-height: 1.07;
+        letter-spacing: -0.03em;
+        color: var(--ink-on-dark);
+        margin-bottom: 24px;
+      }
+
+      .hero-lead {
+        font-size: clamp(1.05rem, 1.5vw, 1.2rem);
+        line-height: 1.62;
+        color: var(--ink-on-dark-soft);
+        max-width: 640px;
+        margin-bottom: 40px;
+      }
+
+      .hero-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 14px;
+      }
+
+      /* Blocky Buttons (Color-Only Hover Transitions) */
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        min-height: 52px;
+        padding: 14px 26px;
+        font-size: 0.95rem;
+        font-weight: 600;
+        letter-spacing: 0.005em;
+        border: 1px solid transparent;
+        transition:
+          background-color 0.16s ease,
+          color 0.16s ease,
+          border-color 0.16s ease,
+          opacity 0.16s ease;
+      }
+
+      .btn svg {
+        width: 18px;
+        height: 18px;
+        flex-shrink: 0;
+      }
+
+      .btn-primary-hero {
+        background-color: var(--sapphire-bright);
+        border-color: var(--sapphire-bright);
+        color: var(--ink-on-dark);
+      }
+
+      .btn-primary-hero:hover {
+        background-color: var(--surface-white);
+        border-color: var(--surface-white);
+        color: var(--ink-primary);
+      }
+
+      .btn-secondary-hero {
+        background-color: rgba(11, 25, 46, 0.78);
+        border-color: #5475a1;
+        color: var(--ink-on-dark);
+      }
+
+      .btn-secondary-hero:hover {
+        background-color: var(--navy-hover);
+        border-color: var(--surface-white);
+        color: var(--surface-white);
+      }
+
+      /* ==========================================================================
+       SECTION 2: WHY YOUR BUSINESS NEEDS ONE CENTRAL SYSTEM (LIGHT SECTION)
+       ========================================================================== */
+      .central-section {
+        background-color: var(--surface-white);
+        border-bottom: 1px solid var(--grid-line-light);
+      }
+
+      .central-card {
+        background-color: var(--surface-white);
+        padding: 34px 28px;
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-start;
+      }
+
+      .central-icon {
+        width: 44px;
+        height: 44px;
+        background-color: var(--surface-ice);
+        border: 1px solid var(--grid-line-light);
+        color: var(--navy-primary);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin-bottom: 22px;
+        flex-shrink: 0;
+      }
+
+      .central-icon svg {
+        width: 22px;
+        height: 22px;
+      }
+
+      .central-card-title {
+        font-size: 1.18rem;
+        font-weight: 700;
+        line-height: 1.25;
+        letter-spacing: -0.015em;
+        color: var(--ink-primary);
+        margin-bottom: 10px;
+      }
+
+      .central-card-copy {
+        font-size: 0.95rem;
+        line-height: 1.6;
+        color: var(--ink-secondary);
+      }
+
+      .central-pillar {
+        background-color: var(--navy-primary);
+        padding: 24px 28px;
+        color: var(--ink-on-dark);
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+      }
+
+      .central-pillar-head {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+
+      .central-pillar-mark {
+        width: 8px;
+        height: 8px;
+        background-color: var(--sapphire-bright);
+        flex-shrink: 0;
+      }
+
+      .central-pillar-title {
+        font-size: 0.98rem;
+        font-weight: 700;
+        line-height: 1.25;
+        color: var(--ink-on-dark);
+      }
+
+      .central-pillar-copy {
+        font-size: 0.88rem;
+        line-height: 1.54;
+        color: var(--ink-on-dark-soft);
+      }
+
+      /* ==========================================================================
+       SECTION 3: BEYOND CODE (CRISP ICE/SLATE SECTION)
+       ========================================================================== */
+      .cleanup-section {
+        background-color: var(--surface-ice);
+        border-bottom: 1px solid var(--grid-line-light);
+      }
+
+      .stage-card {
+        background-color: var(--surface-white);
+        padding: 28px 26px 30px;
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-start;
+      }
+
+      .stage-diagram {
+        width: 100%;
+        height: 112px;
+        background-color: var(--surface-ice);
+        border: 1px solid var(--grid-line-light);
+        margin-bottom: 22px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 12px;
+      }
+
+      .stage-diagram svg {
+        width: 100%;
+        height: 100%;
+        max-width: 220px;
+      }
+
+      .stage-title {
+        font-size: 1.12rem;
+        font-weight: 700;
+        color: var(--ink-primary);
+        margin-bottom: 10px;
+        line-height: 1.25;
+      }
+
+      .stage-copy {
+        font-size: 0.93rem;
+        line-height: 1.58;
+        color: var(--ink-secondary);
+      }
+
+      /* Attached Before / After 50-50 Comparison Cells inside same 4-col hairline grid */
+      .compare-before {
+        background-color: var(--surface-muted);
+        padding: 34px 36px;
+      }
+
+      .compare-after {
+        background-color: var(--navy-primary);
+        color: var(--ink-on-dark);
+        padding: 34px 36px;
+      }
+
+      .compare-heading {
+        font-size: 1.25rem;
+        font-weight: 700;
+        margin-bottom: 22px;
+        padding-bottom: 14px;
+        border-bottom: 1px solid var(--grid-line-light);
+      }
+
+      .compare-after .compare-heading {
+        color: var(--ink-on-dark);
+        border-bottom-color: var(--grid-line-dark);
+      }
+
+      .compare-list {
+        list-style: none;
+        display: flex;
+        flex-direction: column;
+        gap: 15px;
+      }
+
+      .compare-item {
+        display: grid;
+        grid-template-columns: 24px 1fr;
+        gap: 12px;
+        align-items: start;
+        font-size: 0.96rem;
+        line-height: 1.5;
+      }
+
+      .compare-before .compare-item {
+        color: var(--ink-primary);
+      }
+
+      .compare-after .compare-item {
+        color: var(--ink-on-dark-soft);
+      }
+
+      .compare-icon-x {
+        width: 24px;
+        height: 24px;
+        background-color: var(--surface-white);
+        border: 1px solid #b8c7d9;
+        color: var(--status-warn-accent);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin-top: 1px;
+      }
+
+      .compare-icon-check {
+        width: 24px;
+        height: 24px;
+        background-color: var(--sapphire-primary);
+        border: 1px solid var(--sapphire-bright);
+        color: var(--ink-on-dark);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin-top: 1px;
+      }
+
+      .compare-icon-x svg,
+      .compare-icon-check svg {
+        width: 14px;
+        height: 14px;
+      }
+
+      /* ==========================================================================
+       SECTION 4: REAL SYSTEMS WE BUILT (DARK NAVY SECTION, LOCKED 4-COL GRID)
+       ========================================================================== */
+      .systems-section {
+        background-color: var(--navy-primary);
+        color: var(--ink-on-dark);
+        border-bottom: 1px solid var(--grid-line-dark);
+      }
+
+      .sys-tab {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        width: 100%;
+        padding: 22px 22px;
+        text-align: left;
+        background-color: var(--navy-elevated);
+        color: var(--ink-on-dark-soft);
+        font-size: 0.96rem;
+        font-weight: 600;
+        transition:
+          background-color 0.16s ease,
+          color 0.16s ease;
+      }
+
+      .sys-tab:hover {
+        background-color: var(--navy-hover);
+        color: var(--ink-on-dark);
+      }
+
+      .sys-tab[aria-selected="true"] {
+        background-color: var(--surface-white);
+        color: var(--ink-primary);
+      }
+
+      .sys-tab[aria-selected="true"]:hover {
+        background-color: var(--surface-white);
+        color: var(--ink-primary);
+      }
+
+      .sys-tab-mark {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        color: var(--ink-on-dark-muted);
+        flex-shrink: 0;
+        transition: color 0.16s ease;
+      }
+
+      .sys-tab-mark svg {
+        width: 18px;
+        height: 18px;
+        display: block;
+      }
+
+      .sys-tab:hover .sys-tab-mark {
+        color: var(--ink-on-dark);
+      }
+
+      .sys-tab[aria-selected="true"] .sys-tab-mark,
+      .sys-tab[aria-selected="true"]:hover .sys-tab-mark {
+        color: var(--sapphire-primary);
+      }
+
+      .sys-photo-cell {
+        background-color: var(--navy-deepest);
+        min-height: 410px;
+        position: relative;
+        overflow: hidden;
+      }
+
+      .sys-photo {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+      }
+
+      .sys-narrative-cell {
+        background-color: var(--navy-deepest);
+        padding: 36px 38px;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        gap: 20px;
+      }
+
+      .sys-project-title {
+        font-size: clamp(1.45rem, 2.2vw, 1.85rem);
+        font-weight: 700;
+        line-height: 1.18;
+        letter-spacing: -0.02em;
+        color: var(--ink-on-dark);
+      }
+
+      .sys-summary {
+        font-size: 0.98rem;
+        line-height: 1.62;
+        color: var(--ink-on-dark-soft);
+      }
+
+      .sys-points-list {
+        list-style: none;
+        margin-top: 4px;
+        border-top: 1px solid var(--grid-line-dark);
+      }
+
+      .sys-points-item {
+        display: flex;
+        align-items: flex-start;
+        gap: 12px;
+        padding: 13px 0;
+        border-bottom: 1px solid var(--grid-line-dark);
+        font-size: 0.94rem;
+        line-height: 1.45;
+        color: var(--ink-on-dark);
+      }
+
+      .sys-points-item:last-child {
+        border-bottom: 0;
+        padding-bottom: 0;
+      }
+
+      .sys-point-bullet {
+        width: 6px;
+        height: 6px;
+        background-color: var(--sapphire-bright);
+        flex-shrink: 0;
+        margin-top: 7px;
+      }
+
+      /* ==========================================================================
+       SECTION 5: WHAT WE BUILD AND HOW WE BUILD IT
+       ========================================================================== */
+      .stack-section {
+        background-color: var(--surface-white);
+        border-bottom: 1px solid var(--grid-line-light);
+      }
+
+      .pillar-core {
+        background-color: var(--navy-primary);
+        color: var(--ink-on-dark);
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-start;
+      }
+
+      .pillar-auto {
+        background-color: var(--surface-white);
+        color: var(--ink-primary);
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-start;
+      }
+
+      .pillar-body {
+        padding: 38px 36px;
+      }
+
+      .pillar-icon {
+        width: 46px;
+        height: 46px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin-bottom: 22px;
+      }
+
+      .pillar-core .pillar-icon {
+        background-color: var(--sapphire-primary);
+        color: var(--ink-on-dark);
+      }
+
+      .pillar-auto .pillar-icon {
+        background-color: var(--surface-ice);
+        border: 1px solid var(--grid-line-light);
+        color: var(--navy-primary);
+      }
+
+      .pillar-icon svg {
+        width: 24px;
+        height: 24px;
+      }
+
+      .pillar-title {
+        font-size: 1.45rem;
+        font-weight: 700;
+        line-height: 1.2;
+        margin-bottom: 14px;
+        letter-spacing: -0.02em;
+      }
+
+      .pillar-copy {
+        font-size: 0.98rem;
+        line-height: 1.62;
+      }
+
+      .pillar-core .pillar-copy {
+        color: var(--ink-on-dark-soft);
+      }
+
+      .pillar-auto .pillar-copy {
+        color: var(--ink-secondary);
+      }
+
+      .tech-subhead {
+        background-color: var(--surface-ice);
+        padding: 16px 24px;
+        font-size: 0.98rem;
+        font-weight: 700;
+        color: var(--ink-primary);
+        letter-spacing: -0.01em;
+      }
+
+      /* 4x4 Technology Stack Matrix Cells */
+      .tech-cell {
+        background-color: var(--surface-white);
+        padding: 24px 22px;
+        display: flex;
+        align-items: center;
+        gap: 16px;
+        transition: background-color 0.16s ease;
+      }
+
+      .tech-cell:hover {
+        background-color: var(--surface-ice);
+      }
+
+      .tech-logo-box {
+        width: 44px;
+        height: 44px;
+        flex-shrink: 0;
+        background-color: var(--surface-ice);
+        border: 1px solid var(--grid-line-light);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 8px;
+        color: var(--navy-primary);
+      }
+
+      .tech-logo-img {
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+      }
+
+      .tech-logo-fallback {
+        width: 24px;
+        height: 24px;
+        display: none;
+      }
+
+      .tech-meta {
+        min-width: 0;
+      }
+
+      .tech-name {
+        font-size: 0.98rem;
+        font-weight: 700;
+        color: var(--ink-primary);
+        line-height: 1.25;
+        margin-bottom: 3px;
+      }
+
+      .tech-role {
+        font-size: 0.82rem;
+        color: var(--ink-muted);
+        line-height: 1.3;
+      }
+
+      /* ==========================================================================
+       SECTION 6: RESPONSIBLE AI UNDER CLEAR CONTROL (LIGHT ICE SECTION)
+       ========================================================================== */
+      .ai-control-section {
+        background-color: var(--surface-ice);
+        border-bottom: 1px solid var(--grid-line-light);
+      }
+
+      /* ==========================================================================
+       SECTION 7: EMAIL-ONLY CONTACT & PROFESSIONAL FOOTER (DARK BOOKEND)
+       ========================================================================== */
+      .contact-section {
+        position: relative;
+        background-color: var(--navy-deepest);
+        color: var(--ink-on-dark);
+        overflow: hidden;
+      }
+
+      .contact-bg-photo {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        filter: saturate(0.5) contrast(1.06);
+        z-index: 0;
+      }
+
+      .contact-wash {
+        position: absolute;
+        inset: 0;
+        z-index: 1;
+        background: linear-gradient(
+          180deg,
+          rgba(6, 16, 32, 0.9) 0%,
+          rgba(10, 26, 52, 0.86) 55%,
+          rgba(6, 16, 32, 0.96) 100%
+        );
+        backdrop-filter: blur(4px);
+        -webkit-backdrop-filter: blur(4px);
+      }
+
+      .contact-inner {
+        position: relative;
+        z-index: 2;
+        padding: 88px var(--gutter) 44px;
+      }
+
+      .contact-grid {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 1px;
+        background-color: var(--grid-line-hero);
+        border: 1px solid var(--grid-line-hero);
+        margin-bottom: 72px;
+      }
+
+      .contact-card {
+        background-color: rgba(11, 25, 46, 0.88);
+        padding: 38px 36px;
+        display: flex;
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+        gap: 32px;
+      }
+
+      .contact-card-info {
+        max-width: 620px;
+      }
+
+      .contact-email-display {
+        font-family: var(--font-mono);
+        font-size: clamp(1.15rem, 2vw, 1.5rem);
+        font-weight: 500;
+        color: var(--ink-on-dark);
+        margin-bottom: 10px;
+        word-break: break-all;
+      }
+
+      .contact-card-note {
+        font-size: 0.95rem;
+        line-height: 1.58;
+        color: var(--ink-on-dark-soft);
+      }
+
+      .contact-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+        flex-shrink: 0;
+      }
+
+      /* Refined Contact Buttons with Crisp Icons and Clean Color Transitions */
+      .btn-write-email {
+        background-color: var(--surface-white);
+        border-color: var(--surface-white);
+        color: var(--ink-primary);
+      }
+
+      .btn-write-email:hover {
+        background-color: var(--sapphire-bright);
+        border-color: var(--sapphire-bright);
+        color: var(--ink-on-dark);
+      }
+
+      .btn-copy-email {
+        background-color: var(--btn-copy-bg);
+        border-color: var(--btn-copy-border);
+        color: var(--btn-copy-text);
+      }
+
+      .btn-copy-email:hover {
+        background-color: var(--btn-copy-hover-bg);
+        border-color: var(--surface-white);
+        color: var(--surface-white);
+      }
+
+      .btn-copy-email.is-copied {
+        background-color: var(--status-success-bg);
+        border-color: var(--status-success-border);
+        color: var(--status-success-text);
+      }
+
+      /* Integrated Footer Bar */
+      .footer-bar {
+        padding-top: 32px;
+        border-top: 1px solid var(--grid-line-hero);
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 20px;
+      }
+
+      .footer-meta {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 14px;
+        font-size: 0.9rem;
+        color: var(--ink-on-dark-soft);
+      }
+
+      .footer-divider {
+        color: var(--grid-line-hero);
+        user-select: none;
+      }
+
+      /* ==========================================================================
+       RESPONSIVE BREAKPOINTS (TABLET <= 960px, MOBILE <= 640px)
+       Preserves exact 1px hairline seams without horizontal overflow.
+       ========================================================================== */
+      @media (max-width: 960px) {
+        .section-pad {
+          padding: 68px var(--gutter);
+        }
+
+        .hero-top {
+          margin-bottom: 56px;
+        }
+
+        .hairline-grid-light,
+        .hairline-grid-dark {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+
+        .span-2 {
+          grid-column: span 2;
+        }
+
+        .span-4 {
+          grid-column: span 2;
+        }
+
+        .sys-photo-cell {
+          min-height: 300px;
+        }
+
+        .contact-card {
+          flex-direction: column;
+          align-items: flex-start;
+          gap: 24px;
+        }
+      }
+
+      @media (max-width: 640px) {
+        :root {
+          --gutter: 18px;
+        }
+
+        .section-pad {
+          padding: 52px var(--gutter);
+        }
+
+        .hero-inner {
+          padding: 28px 0 68px;
+        }
+
+        .hero-top {
+          margin-bottom: 44px;
+        }
+
+        .hairline-grid-light,
+        .hairline-grid-dark {
+          grid-template-columns: 1fr;
+        }
+
+        .span-1,
+        .span-2,
+        .span-4 {
+          grid-column: span 1;
+        }
+
+        .central-card,
+        .central-pillar,
+        .compare-before,
+        .compare-after,
+        .sys-narrative-cell,
+        .pillar-body,
+        .contact-card {
+          padding-left: 22px;
+          padding-right: 22px;
+        }
+
+        .pillar-strip {
+          grid-template-columns: 1fr;
+        }
+
+        .hero-actions .btn,
+        .contact-actions,
+        .contact-actions .btn {
+          width: 100%;
+        }
+
+        .footer-bar {
+          flex-direction: column;
+          align-items: flex-start;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- ========================================================================
+       SECTION 1: FULL-BLEED SIMPLIFIED HERO (DARK ARCHITECTURAL BOOKEND)
+       ======================================================================== -->
+    <section class="hero-section" aria-label="X03 Solutions overview">
+      <!-- Local swap: images/hero-bg.jpg -->
+      <img
+        src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1800&q=85"
+        alt=""
+        aria-hidden="true"
+        class="hero-bg-photo"
+        onerror="this.style.display = 'none'" />
+      <div class="hero-wash" aria-hidden="true"></div>
+
+      <div class="container hero-inner">
+        <div class="hero-top">
+          <div class="brand-plate">
+            <img
+              src="X03Solutions_logo.png"
+              alt="X03 Solutions"
+              class="brand-logo-img"
+              data-fallback="x03solutions_logo.png"
+              onerror="handleLogoError(this)" />
+            <svg
+              class="brand-logo-svg"
+              viewBox="0 0 250 50"
+              fill="none"
+              xmlns="http://www.w3.org/2000/svg"
+              role="img"
+              aria-label="X03 Solutions">
+              <rect x="0" y="6" width="38" height="38" fill="#0A1628" />
+              <path
+                d="M9 15L29 35M29 15L9 35"
+                stroke="#2563EB"
+                stroke-width="4.5"
+                stroke-linecap="square" />
+              <text
+                x="50"
+                y="34"
+                fill="#0A1628"
+                font-family="IBM Plex Sans, sans-serif"
+                font-size="25"
+                font-weight="700"
+                letter-spacing="-0.03em">
+                X03
+              </text>
+              <rect x="103" y="13" width="2" height="24" fill="#1D4ED8" />
+              <text
+                x="115"
+                y="32"
+                fill="#0A1628"
+                font-family="IBM Plex Sans, sans-serif"
+                font-size="18"
+                font-weight="600"
+                letter-spacing="0.11em">
+                SOLUTIONS
+              </text>
+            </svg>
+          </div>
+        </div>
+
+        <div class="hero-content">
+          <h1 class="hero-title">
+            Software built around how your business actually runs.
+          </h1>
+          <p class="hero-lead">
+            X03 Solutions designs custom internal platforms that replace
+            scattered spreadsheets, chats, and disconnected tools. We integrate
+            automated workflows and AI agents directly into your core software
+            and maintain the entire system for the long term.
+          </p>
+          <div class="hero-actions">
+            <a href="#systems" class="btn btn-primary-hero">
+              <span>See Systems We Built</span>
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                fill="none"
+                viewBox="0 0 24 24"
+                stroke-width="1.5"
+                stroke="currentColor"
+                class="size-6">
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  d="M17.25 8.25 21 12m0 0-3.75 3.75M21 12H3" />
+              </svg>
+            </a>
+            <a href="#contact" class="btn btn-secondary-hero">
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                fill="none"
+                viewBox="0 0 24 24"
+                stroke-width="1.5"
+                stroke="currentColor"
+                class="size-6">
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  d="M21.75 6.75v10.5a2.25 2.25 0 0 1-2.25 2.25h-15a2.25 2.25 0 0 1-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0 0 19.5 4.5h-15a2.25 2.25 0 0 0-2.25 2.25m19.5 0v.243a2.25 2.25 0 0 1-1.07 1.916l-7.5 4.615a2.25 2.25 0 0 1-2.36 0L3.32 8.91a2.25 2.25 0 0 1-1.07-1.916V6.75" />
+              </svg>
+              <span>Contact by Email</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================================
+       SECTION 2: WHY YOUR BUSINESS NEEDS ONE CENTRAL SYSTEM (LIGHT SECTION)
+       ======================================================================== -->
+    <section
+      class="section-pad section-light central-section"
+      aria-labelledby="central-heading">
+      <div class="container">
+        <div class="section-head">
+          <h2 id="central-heading" class="section-title">
+            Why Your Business Needs One Central System
+          </h2>
+          <p class="section-lead">
+            Running your team across scattered chats, spreadsheets, and personal
+            drives creates daily friction. Putting everything in one place
+            removes the mess.
+          </p>
+        </div>
+
+        <div class="hairline-grid-light">
+          <!-- Row 1: 4 Equal White Benefit Cards -->
+          <article class="central-card span-1">
+            <div class="central-icon" aria-hidden="true">
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                fill="none"
+                viewBox="0 0 24 24"
+                stroke-width="1.5"
+                stroke="currentColor"
+                class="size-6">
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  d="M6 6.878V6a2.25 2.25 0 0 1 2.25-2.25h7.5A2.25 2.25 0 0 1 18 6v.878m-12 0c.235-.083.487-.128.75-.128h10.5c.263 0 .515.045.75.128m-12 0A2.25 2.25 0 0 0 4.5 9v.878m13.5-3A2.25 2.25 0 0 1 19.5 9v.878m0 0a2.246 2.246 0 0 0-.75-.128H5.25c-.263 0-.515.045-.75.128m15 0A2.25 2.25 0 0 1 21 12v6a2.25 2.25 0 0 1-2.25 2.25H5.25A2.25 2.25 0 0 1 3 18v-6c0-.98.626-1.813 1.5-2.122" />
+              </svg>
+            </div>
+            <h3 class="central-card-title">Everything in One Place</h3>
+            <p class="central-card-copy">
+              Your clients, tasks, notes, files, and numbers live inside one
+              system. Your team stops jumping between five disconnected apps
+              every day.
+            </p>
+          </article>
+
+          <article class="central-card span-1">
+            <div class="central-icon" aria-hidden="true">
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                fill="none"
+                viewBox="0 0 24 24"
+                stroke-width="1.5"
+                stroke="currentColor"
+                class="size-6">
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  d="M3 8.25V18a2.25 2.25 0 0 0 2.25 2.25h13.5A2.25 2.25 0 0 0 21 18V8.25m-18 0V6a2.25 2.25 0 0 1 2.25-2.25h13.5A2.25 2.25 0 0 1 21 6v2.25m-18 0h18M5.25 6h.008v.008H5.25V6ZM7.5 6h.008v.008H7.5V6Zm2.25 0h.008v.008H9.75V6Z" />
+              </svg>
+            </div>
+            <h3 class="central-card-title">Less Daily Headache</h3>
+            <p class="central-card-copy">
+              Stop chasing staff through messages just to find out what is going
+              on. Open one screen and see the status of your work immediately.
+            </p>
+          </article>
+
+          <article class="central-card span-1">
+            <div class="central-icon" aria-hidden="true">
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                fill="none"
+                viewBox="0 0 24 24"
+                stroke-width="1.5"
+                stroke="currentColor"
+                class="size-6">
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  d="M3.75 9.776c.112-.017.227-.026.344-.026h15.812c.117 0 .232.009.344.026m-16.5 0a2.25 2.25 0 0 0-1.883 2.542l.857 6a2.25 2.25 0 0 0 2.227 1.932H19.05a2.25 2.25 0 0 0 2.227-1.932l.857-6a2.25 2.25 0 0 0-1.883-2.542m-16.5 0V6A2.25 2.25 0 0 1 6 3.75h3.879a1.5 1.5 0 0 1 1.06.44l2.122 2.12a1.5 1.5 0 0 0 1.06.44H18A2.25 2.25 0 0 1 20.25 9v.776" />
+              </svg>
+            </div>
+            <h3 class="central-card-title">No Missing Files</h3>
+            <p class="central-card-copy">
+              Every contract, invoice, scan, and record stays attached to the
+              exact client or job it belongs to. Nothing gets lost on a personal
+              laptop.
+            </p>
+          </article>
+
+          <article class="central-card span-1">
+            <div class="central-icon" aria-hidden="true">
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                fill="none"
+                viewBox="0 0 24 24"
+                stroke-width="1.5"
+                stroke="currentColor"
+                class="size-6">
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  d="M6.75 3v2.25M17.25 3v2.25M3 18.75V7.5a2.25 2.25 0 0 1 2.25-2.25h13.5A2.25 2.25 0 0 1 21 7.5v11.25m-18 0A2.25 2.25 0 0 0 5.25 21h13.5A2.25 2.25 0 0 0 21 18.75m-18 0v-7.5A2.25 2.25 0 0 1 5.25 9h13.5A2.25 2.25 0 0 1 21 11.25v7.5m-9-6h.008v.008H12v-.008ZM12 15h.008v.008H12V15Zm0 2.25h.008v.008H12v-.008ZM9.75 15h.008v.008H9.75V15Zm0 2.25h.008v.008H9.75v-.008ZM7.5 15h.008v.008H7.5V15Zm0 2.25h.008v.008H7.5v-.008Zm6.75-4.5h.008v.008h-.008v-.008Zm0 2.25h.008v.008h-.008V15Zm0 2.25h.008v.008h-.008v-.008Zm2.25-4.5h.008v.008H16.5v-.008Zm0 2.25h.008v.008H16.5V15Z" />
+              </svg>
+            </div>
+            <h3 class="central-card-title">Nothing Late</h3>
+            <p class="central-card-copy">
+              Clear stages, assigned owners, and automatic reminders keep every
+              follow-up, approval, and deadline moving on schedule.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================================
+       SECTION 3: BEYOND CODE, START-TO-FINISH WORKFLOW TRANSFORMATION
+       ======================================================================== -->
+    <section
+      class="section-pad section-light cleanup-section"
+      aria-labelledby="cleanup-heading">
+      <div class="container">
+        <div class="section-head">
+          <h2 id="cleanup-heading" class="section-title">
+            More Than Code. Complete Workflow Cleanup.
+          </h2>
+          <p class="section-lead">
+            We do not hand over isolated scripts. We map your existing process
+            from start to finish, clean up messy records, build the digital
+            system around your team, and keep it running smoothly.
+          </p>
+        </div>
+
+        <!-- 50/50 Before/After -->
+        <div class="hairline-grid-light">
+          <!-- Attached 50/50 Comparison: Left 2 Cols (Before) -->
+          <div class="compare-before span-2">
+            <h3 class="compare-heading">Before: Fragmented Operations</h3>
+            <ul class="compare-list">
+              <li class="compare-item">
+                <span class="compare-icon-x" aria-hidden="true">
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    fill="none"
+                    viewBox="0 0 24 24"
+                    stroke-width="1.5"
+                    stroke="currentColor"
+                    class="size-6">
+                    <path
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      d="M6 18 18 6M6 6l12 12" />
+                  </svg>
+                </span>
+                <span
+                  >Client updates and approvals stay buried inside personal chat
+                  threads and scattered emails.</span
+                >
+              </li>
+              <li class="compare-item">
+                <span class="compare-icon-x" aria-hidden="true">
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    fill="none"
+                    viewBox="0 0 24 24"
+                    stroke-width="1.5"
+                    stroke="currentColor"
+                    class="size-6">
+                    <path
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      d="M6 18 18 6M6 6l12 12" />
+                  </svg>
+                </span>
+                <span
+                  >Contracts, scans, and working documents sit duplicated across
+                  personal laptops and drives.</span
+                >
+              </li>
+              <li class="compare-item">
+                <span class="compare-icon-x" aria-hidden="true">
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    fill="none"
+                    viewBox="0 0 24 24"
+                    stroke-width="1.5"
+                    stroke="currentColor"
+                    class="size-6">
+                    <path
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      d="M6 18 18 6M6 6l12 12" />
+                  </svg>
+                </span>
+                <span
+                  >Manual fee tracking, commissions, and expenses rely on
+                  fragile spreadsheets prone to silent errors.</span
+                >
+              </li>
+              <li class="compare-item">
+                <span class="compare-icon-x" aria-hidden="true">
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    fill="none"
+                    viewBox="0 0 24 24"
+                    stroke-width="1.5"
+                    stroke="currentColor"
+                    class="size-6">
+                    <path
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      d="M6 18 18 6M6 6l12 12" />
+                  </svg>
+                </span>
+                <span
+                  >Zero operational visibility when a team member goes on leave
+                  or exits the company.</span
+                >
+              </li>
+            </ul>
+          </div>
+
+          <!-- Attached 50/50 Comparison: Right 2 Cols (After) -->
+          <div class="compare-after span-2">
+            <h3 class="compare-heading">After: Unified Digital System</h3>
+            <ul class="compare-list">
+              <li class="compare-item">
+                <span class="compare-icon-check" aria-hidden="true">
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    fill="none"
+                    viewBox="0 0 24 24"
+                    stroke-width="1.5"
+                    stroke="currentColor"
+                    class="size-6">
+                    <path
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      d="m4.5 12.75 6 6 9-13.5" />
+                  </svg>
+                </span>
+                <span
+                  >Every team member logs into one role-controlled portal built
+                  around your exact daily stages.</span
+                >
+              </li>
+              <li class="compare-item">
+                <span class="compare-icon-check" aria-hidden="true">
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    fill="none"
+                    viewBox="0 0 24 24"
+                    stroke-width="1.5"
+                    stroke="currentColor"
+                    class="size-6">
+                    <path
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      d="m4.5 12.75 6 6 9-13.5" />
+                  </svg>
+                </span>
+                <span
+                  >Every file, legal document, and note lives strictly under its
+                  assigned client, deal, or case.</span
+                >
+              </li>
+              <li class="compare-item">
+                <span class="compare-icon-check" aria-hidden="true">
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    fill="none"
+                    viewBox="0 0 24 24"
+                    stroke-width="1.5"
+                    stroke="currentColor"
+                    class="size-6">
+                    <path
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      d="m4.5 12.75 6 6 9-13.5" />
+                  </svg>
+                </span>
+                <span
+                  >Automated reminders, scheduling triggers, and AI agents
+                  handle repetitive steps behind the scenes.</span
+                >
+              </li>
+              <li class="compare-item">
+                <span class="compare-icon-check" aria-hidden="true">
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    fill="none"
+                    viewBox="0 0 24 24"
+                    stroke-width="1.5"
+                    stroke="currentColor"
+                    class="size-6">
+                    <path
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      d="m4.5 12.75 6 6 9-13.5" />
+                  </svg>
+                </span>
+                <span
+                  >Ten years of searchable company records, clean financial
+                  exports, and clear staff accountability.</span
+                >
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================================
+       SECTION 4: SOME SYSTEMS WE BUILT (DARK NAVY, DECLUTTERED 4-COL GRID)
+       ======================================================================== -->
+    <section
+      id="systems"
+      class="section-pad section-dark systems-section"
+      aria-labelledby="systems-heading">
+      <div class="container">
+        <div class="section-head">
+          <h2 id="systems-heading" class="section-title">
+            Some Systems We Built
+          </h2>
+          <p class="section-lead">
+            Four examples of custom software we designed and delivered for real
+            teams.
+          </p>
+        </div>
+
+        <!-- ONE SINGLE 4-COLUMN GRID: Row 1 Tabs, Row 2 50/50 Photo & Clean Narrative -->
+        <div class="hairline-grid-dark" id="systems-grid">
+          <!-- Row 1: 4 Equal Tabs -->
+          <button
+            type="button"
+            class="sys-tab span-1"
+            role="tab"
+            aria-selected="true"
+            aria-controls="sys-panel-content"
+            data-sys-tab="realestate">
+            <span>Real Estate CRM</span>
+            <span class="sys-tab-mark" aria-hidden="true">
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                fill="none"
+                viewBox="0 0 24 24"
+                stroke-width="1.5"
+                stroke="currentColor"
+                class="size-6">
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  d="M12 4.5v15m7.5-7.5h-15" />
+              </svg>
+            </span>
+          </button>
+          <button
+            type="button"
+            class="sys-tab span-1"
+            role="tab"
+            aria-selected="false"
+            aria-controls="sys-panel-content"
+            data-sys-tab="filemanager">
+            <span>Central File Manager</span>
+            <span class="sys-tab-mark" aria-hidden="true">
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                fill="none"
+                viewBox="0 0 24 24"
+                stroke-width="1.5"
+                stroke="currentColor"
+                class="size-6">
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  d="M12 4.5v15m7.5-7.5h-15" />
+              </svg>
+            </span>
+          </button>
+          <button
+            type="button"
+            class="sys-tab span-1"
+            role="tab"
+            aria-selected="false"
+            aria-controls="sys-panel-content"
+            data-sys-tab="clinical">
+            <span>Clinical System</span>
+            <span class="sys-tab-mark" aria-hidden="true">
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                fill="none"
+                viewBox="0 0 24 24"
+                stroke-width="1.5"
+                stroke="currentColor"
+                class="size-6">
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  d="M12 4.5v15m7.5-7.5h-15" />
+              </svg>
+            </span>
+          </button>
+          <button
+            type="button"
+            class="sys-tab span-1"
+            role="tab"
+            aria-selected="false"
+            aria-controls="sys-panel-content"
+            data-sys-tab="doctorpm">
+            <span>Doctor Project Management</span>
+            <span class="sys-tab-mark" aria-hidden="true">
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                fill="none"
+                viewBox="0 0 24 24"
+                stroke-width="1.5"
+                stroke="currentColor"
+                class="size-6">
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  d="M12 4.5v15m7.5-7.5h-15" />
+              </svg>
+            </span>
+          </button>
+
+          <!-- Row 2 Left (span 2): Full-Bleed System Photo -->
+          <div class="sys-photo-cell span-2">
+            <!-- Local swap: images/system-realestate.jpg, images/system-filemanager.jpg, images/system-clinical.jpg, images/system-doctorpm.jpg -->
+            <img
+              id="sys-photo"
+              class="sys-photo"
+              src=""
+              alt=""
+              onerror="this.style.opacity = '0'" />
+          </div>
+
+          <!-- Row 2 Right (span 2): Clean Narrative & Key Points -->
+          <div
+            id="sys-panel-content"
+            role="tabpanel"
+            class="sys-narrative-cell span-2">
+            <h3 id="sys-title" class="sys-project-title"></h3>
+            <p id="sys-summary" class="sys-summary"></p>
+            <ul id="sys-points" class="sys-points-list"></ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================================
+       SECTION 5: WHAT WE BUILD AND HOW WE BUILD IT
+       ======================================================================== -->
+    <section
+      class="section-pad section-light stack-section"
+      aria-labelledby="stack-heading">
+      <div class="container">
+        <div class="section-head">
+          <h2 id="stack-heading" class="section-title">
+            What We Build and How We Build It
+          </h2>
+          <p class="section-lead">
+            We design and build your core business software first, then connect
+            automation and AI into that workflow so every step stays
+            predictable.
+          </p>
+        </div>
+
+        <!-- Unified 4-Column Hairline Grid: Top 50/50 Pillars + Subheader + Bottom 4x4 Stack Matrix -->
+        <div class="hairline-grid-light">
+          <!-- Top Left (span 2): Design the System First -->
+          <article class="pillar-core span-2">
+            <div class="pillar-body">
+              <div class="pillar-icon" aria-hidden="true">
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  fill="none"
+                  viewBox="0 0 24 24"
+                  stroke-width="1.5"
+                  stroke="currentColor"
+                  class="size-6">
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    d="M20.25 6.375c0 2.278-3.694 4.125-8.25 4.125S3.75 8.653 3.75 6.375m16.5 0c0-2.278-3.694-4.125-8.25-4.125S3.75 4.097 3.75 6.375m16.5 0v11.25c0 2.278-3.694 4.125-8.25 4.125s-8.25-1.847-8.25-4.125V6.375m16.5 0v3.75m-16.5-3.75v3.75m16.5 0v3.75C20.25 16.153 16.556 18 12 18s-8.25-1.847-8.25-4.125v-3.75m16.5 0c0 2.278-3.694 4.125-8.25 4.125s-8.25-1.847-8.25-4.125" />
+                </svg>
+              </div>
+              <h3 class="pillar-title">Design the System First</h3>
+              <p class="pillar-copy">
+                We start by building the core software around how your team
+                actually works. Your portals, databases, permissions, and daily
+                steps are engineered as a clean, reliable system before any
+                automation is added.
+              </p>
+            </div>
+          </article>
+
+          <!-- Top Right (span 2): Then Add Automation and AI -->
+          <article class="pillar-auto span-2">
+            <div class="pillar-body">
+              <div class="pillar-icon" aria-hidden="true">
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  fill="none"
+                  viewBox="0 0 24 24"
+                  stroke-width="1.5"
+                  stroke="currentColor"
+                  class="size-6">
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    d="m3.75 13.5 10.5-11.25L12 10.5h8.25L9.75 21.75 12 13.5H3.75Z" />
+                </svg>
+              </div>
+              <h3 class="pillar-title">Then Add Automation and AI</h3>
+              <p class="pillar-copy">
+                Once your workflow is structured and clear, we integrate
+                automation and AI directly into it. Routine sorting, reminders,
+                and document work run inside your system rules instead of acting
+                as fragile external add-ons.
+              </p>
+            </div>
+          </article>
+
+          <!-- Full-Width Subheader Strip -->
+          <div class="tech-subhead span-4">Technologies We Use</div>
+
+          <!-- Bottom Half: 4x4 Technology Stack Logo Matrix (16 Exact Cells) -->
+          <!-- Row 1: Core Languages & Frameworks -->
+          <div class="tech-cell span-1">
+            <div class="tech-logo-box">
+              <img
+                src="logos/php_logo.png"
+                alt="PHP"
+                class="tech-logo-img"
+                onerror="showTechFallback(this)" />
+              <svg
+                class="tech-logo-fallback"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.7"
+                aria-hidden="true">
+                <rect x="2" y="6" width="20" height="12" />
+                <path
+                  d="M6 15V9H8.5C9.5 9 10 9.6 10 10.5C10 11.4 9.5 12 8.5 12H6M12 9V15M12 12H15M15 9V15M17.5 15V9H19.5C20.2 9 20.6 9.5 20.6 10.3C20.6 11.1 20.2 11.7 19.5 11.7H17.5" />
+              </svg>
+            </div>
+            <div class="tech-meta">
+              <div class="tech-name">PHP</div>
+              <div class="tech-role">Backend Foundation</div>
+            </div>
+          </div>
+
+          <div class="tech-cell span-1">
+            <div class="tech-logo-box">
+              <img
+                src="logos/laravel_logo.webp"
+                alt="Laravel"
+                class="tech-logo-img"
+                onerror="showTechFallback(this)" />
+              <svg
+                class="tech-logo-fallback"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.7"
+                aria-hidden="true">
+                <path d="M4 5L9 3L14 5V13L9 15L4 13V5Z" />
+                <path d="M14 9L19 7L21 9V17L16 19L11 17V14" />
+                <path d="M9 15V20L16 19" />
+              </svg>
+            </div>
+            <div class="tech-meta">
+              <div class="tech-name">Laravel</div>
+              <div class="tech-role">Web Framework</div>
+            </div>
+          </div>
+
+          <div class="tech-cell span-1">
+            <div class="tech-logo-box">
+              <img
+                src="logos/node_logo.webp"
+                alt="Node.js"
+                class="tech-logo-img"
+                onerror="showTechFallback(this)" />
+              <svg
+                class="tech-logo-fallback"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.7"
+                aria-hidden="true">
+                <path d="M12 2.5L20 7V17L12 21.5L4 17V7L12 2.5Z" />
+                <path d="M9 14.5V9.5L15 14.5V9.5" />
+              </svg>
+            </div>
+            <div class="tech-meta">
+              <div class="tech-name">Node.js</div>
+              <div class="tech-role">API Runtime</div>
+            </div>
+          </div>
+
+          <div class="tech-cell span-1">
+            <div class="tech-logo-box">
+              <img
+                src="logos/python_logo.webp"
+                alt="Python"
+                class="tech-logo-img"
+                onerror="showTechFallback(this)" />
+              <svg
+                class="tech-logo-fallback"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.7"
+                aria-hidden="true">
+                <path d="M8 4H14V11H5V7H8V4Z" />
+                <path d="M16 20H10V13H19V17H16V20Z" />
+                <rect
+                  x="9.5"
+                  y="6.5"
+                  width="1.5"
+                  height="1.5"
+                  fill="currentColor"
+                  stroke="none" />
+                <rect
+                  x="13"
+                  y="16"
+                  width="1.5"
+                  height="1.5"
+                  fill="currentColor"
+                  stroke="none" />
+              </svg>
+            </div>
+            <div class="tech-meta">
+              <div class="tech-name">Python</div>
+              <div class="tech-role">Data and AI Core</div>
+            </div>
+          </div>
+
+          <!-- Row 2: AI & Workflow Automation -->
+          <div class="tech-cell span-1">
+            <div class="tech-logo-box">
+              <img
+                src="logos/langchain_logo.webp"
+                alt="LangChain"
+                class="tech-logo-img"
+                onerror="showTechFallback(this)" />
+              <svg
+                class="tech-logo-fallback"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.7"
+                aria-hidden="true">
+                <rect x="3" y="7" width="8" height="10" />
+                <rect x="13" y="7" width="8" height="10" />
+                <path d="M9 12H15" />
+              </svg>
+            </div>
+            <div class="tech-meta">
+              <div class="tech-name">LangChain</div>
+              <div class="tech-role">LLM Pipelines</div>
+            </div>
+          </div>
+
+          <div class="tech-cell span-1">
+            <div class="tech-logo-box">
+              <img
+                src="logos/langgraph-logo.webp"
+                alt="LangGraph"
+                class="tech-logo-img"
+                onerror="showTechFallback(this)" />
+              <svg
+                class="tech-logo-fallback"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.7"
+                aria-hidden="true">
+                <rect x="3" y="3" width="6" height="6" />
+                <rect x="15" y="3" width="6" height="6" />
+                <rect x="9" y="15" width="6" height="6" />
+                <path d="M9 6H15M6 9V12H12V15M18 9V12H12" />
+              </svg>
+            </div>
+            <div class="tech-meta">
+              <div class="tech-name">LangGraph</div>
+              <div class="tech-role">Agent Orchestration</div>
+            </div>
+          </div>
+
+          <div class="tech-cell span-1">
+            <div class="tech-logo-box">
+              <img
+                src="logos/n8n-logo.webp"
+                alt="n8n"
+                class="tech-logo-img"
+                onerror="showTechFallback(this)" />
+              <svg
+                class="tech-logo-fallback"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.7"
+                aria-hidden="true">
+                <rect x="2.5" y="9.5" width="5" height="5" />
+                <rect x="9.5" y="4.5" width="5" height="5" />
+                <rect x="16.5" y="14.5" width="5" height="5" />
+                <path d="M7.5 12H9.5V7M14.5 7H19V14.5" />
+              </svg>
+            </div>
+            <div class="tech-meta">
+              <div class="tech-name">n8n</div>
+              <div class="tech-role">Workflow Engine</div>
+            </div>
+          </div>
+
+          <div class="tech-cell span-1">
+            <div class="tech-logo-box">
+              <img
+                src="logos/clause_logo.png"
+                alt="Claude Code"
+                class="tech-logo-img"
+                onerror="showTechFallback(this)" />
+              <svg
+                class="tech-logo-fallback"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.7"
+                aria-hidden="true">
+                <rect x="3" y="4" width="18" height="16" />
+                <path d="M7 9L10.5 12L7 15M12.5 15H17" />
+              </svg>
+            </div>
+            <div class="tech-meta">
+              <div class="tech-name">Claude Code</div>
+              <div class="tech-role">AI Engineering</div>
+            </div>
+          </div>
+
+          <!-- Row 3: Data & Application Layer -->
+          <div class="tech-cell span-1">
+            <div class="tech-logo-box">
+              <img
+                src="logos/postgres_logo.webp"
+                alt="PostgreSQL"
+                class="tech-logo-img"
+                onerror="showTechFallback(this)" />
+              <svg
+                class="tech-logo-fallback"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.7"
+                aria-hidden="true">
+                <rect x="4" y="4" width="16" height="5" />
+                <rect x="4" y="9" width="16" height="5" />
+                <rect x="4" y="14" width="16" height="6" />
+              </svg>
+            </div>
+            <div class="tech-meta">
+              <div class="tech-name">PostgreSQL</div>
+              <div class="tech-role">Relational Database</div>
+            </div>
+          </div>
+
+          <div class="tech-cell span-1">
+            <div class="tech-logo-box">
+              <img
+                src="logos/ts_logo.png"
+                alt="TypeScript"
+                class="tech-logo-img"
+                onerror="showTechFallback(this)" />
+              <svg
+                class="tech-logo-fallback"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.7"
+                aria-hidden="true">
+                <rect x="3" y="3" width="18" height="18" />
+                <path
+                  d="M7 10H12M9.5 10V17M17 10.5C16.4 10 15.6 10 14.8 10C13.8 10 13.4 10.6 13.4 11.4C13.4 12.8 17.2 12.6 17.2 14.9C17.2 16.2 16.2 17 14.8 17C14 17 13.3 16.7 12.8 16.2" />
+              </svg>
+            </div>
+            <div class="tech-meta">
+              <div class="tech-name">TypeScript</div>
+              <div class="tech-role">Type-Safe Systems</div>
+            </div>
+          </div>
+
+          <div class="tech-cell span-1">
+            <div class="tech-logo-box">
+              <img
+                src="logos/react_logo.webp"
+                alt="React"
+                class="tech-logo-img"
+                onerror="showTechFallback(this)" />
+              <svg
+                class="tech-logo-fallback"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.7"
+                aria-hidden="true">
+                <rect x="9.5" y="9.5" width="5" height="5" />
+                <path d="M4 12L12 4L20 12L12 20L4 12Z" />
+                <path d="M3 7H21M3 17H21" />
+              </svg>
+            </div>
+            <div class="tech-meta">
+              <div class="tech-name">React</div>
+              <div class="tech-role">Workspace Interfaces</div>
+            </div>
+          </div>
+
+          <div class="tech-cell span-1">
+            <div class="tech-logo-box">
+              <img
+                src="logos/redis_logo.png"
+                alt="Redis"
+                class="tech-logo-img"
+                onerror="showTechFallback(this)" />
+              <svg
+                class="tech-logo-fallback"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.7"
+                aria-hidden="true">
+                <path d="M4 8L12 4L20 8L12 12L4 8Z" />
+                <path d="M4 12.5L12 16.5L20 12.5" />
+                <path d="M4 16.5L12 20.5L20 16.5" />
+              </svg>
+            </div>
+            <div class="tech-meta">
+              <div class="tech-name">Redis</div>
+              <div class="tech-role">Queues and Cache</div>
+            </div>
+          </div>
+
+          <!-- Row 4: Cloud, Deployment & Infrastructure -->
+          <div class="tech-cell span-1">
+            <div class="tech-logo-box">
+              <img
+                src="logos/aws_logo.webp"
+                alt="AWS"
+                class="tech-logo-img"
+                onerror="showTechFallback(this)" />
+              <svg
+                class="tech-logo-fallback"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.7"
+                aria-hidden="true">
+                <path d="M4 14V9H9V6H16V10H20V14H4Z" />
+                <path d="M4 18H20M17 15.5L20 18L17 20.5" />
+              </svg>
+            </div>
+            <div class="tech-meta">
+              <div class="tech-name">AWS</div>
+              <div class="tech-role">Cloud Infrastructure</div>
+            </div>
+          </div>
+
+          <div class="tech-cell span-1">
+            <div class="tech-logo-box">
+              <img
+                src="logos/docker_logo.webp"
+                alt="Docker"
+                class="tech-logo-img"
+                onerror="showTechFallback(this)" />
+              <svg
+                class="tech-logo-fallback"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.7"
+                aria-hidden="true">
+                <rect x="4" y="10" width="4" height="4" />
+                <rect x="8" y="10" width="4" height="4" />
+                <rect x="12" y="10" width="4" height="4" />
+                <rect x="8" y="6" width="4" height="4" />
+                <path d="M3 14H21V17L18 19H5L3 17V14Z" />
+              </svg>
+            </div>
+            <div class="tech-meta">
+              <div class="tech-name">Docker</div>
+              <div class="tech-role">Container Delivery</div>
+            </div>
+          </div>
+
+          <div class="tech-cell span-1">
+            <div class="tech-logo-box">
+              <img
+                src="logos/cloudflare_logo.png"
+                alt="Cloudflare"
+                class="tech-logo-img"
+                onerror="showTechFallback(this)" />
+              <svg
+                class="tech-logo-fallback"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.7"
+                aria-hidden="true">
+                <path d="M4 16V11H8V7H15V10H20V16H4Z" />
+                <path d="M9 12L12 10L15 12" />
+              </svg>
+            </div>
+            <div class="tech-meta">
+              <div class="tech-name">Cloudflare</div>
+              <div class="tech-role">Edge Security</div>
+            </div>
+          </div>
+
+          <div class="tech-cell span-1">
+            <div class="tech-logo-box">
+              <img
+                src="logos/linux_logo.png"
+                alt="Linux"
+                class="tech-logo-img"
+                onerror="showTechFallback(this)" />
+              <svg
+                class="tech-logo-fallback"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.7"
+                aria-hidden="true">
+                <rect x="3" y="4" width="18" height="16" />
+                <path d="M7 9H17M7 13H13M7 16H11" />
+              </svg>
+            </div>
+            <div class="tech-meta">
+              <div class="tech-name">Linux</div>
+              <div class="tech-role">Server Operations</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================================
+       SECTION 6: RESPONSIBLE AI UNDER CLEAR CONTROL (LIGHT ICE SECTION)
+       ======================================================================== -->
+    <section
+      class="section-pad section-light ai-control-section"
+      aria-labelledby="ai-control-heading">
+      <div class="container">
+        <div class="section-head">
+          <h2 id="ai-control-heading" class="section-title">
+            Responsible AI Under Clear Control
+          </h2>
+          <p class="section-lead">
+            AI is useful for handling repetitive work, but it is
+            non-deterministic by nature. We place every AI step inside
+            deterministic software systems so your operations stay accurate,
+            predictable, and under your control.
+          </p>
+        </div>
+
+        <div class="hairline-grid-light">
+          <article class="central-card span-1">
+            <div class="central-icon" aria-hidden="true">
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                fill="none"
+                viewBox="0 0 24 24"
+                stroke-width="1.5"
+                stroke="currentColor"
+                class="size-6">
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  d="M19.5 14.25v-2.625a3.375 3.375 0 0 0-3.375-3.375h-1.5A1.125 1.125 0 0 1 13.5 7.125v-1.5a3.375 3.375 0 0 0-3.375-3.375H8.25m0 12.75h7.5m-7.5 3H12M10.5 2.25H5.625c-.621 0-1.125.504-1.125 1.125v17.25c0 .621.504 1.125 1.125 1.125h12.75c.621 0 1.125-.504 1.125-1.125V11.25a9 9 0 0 0-9-9Z" />
+              </svg>
+            </div>
+            <h3 class="central-card-title">AI Handles Flexible Tasks</h3>
+            <p class="central-card-copy">
+              AI reads incoming files, extracts details, and drafts routine
+              updates where speed and flexibility save your team hours.
+            </p>
+          </article>
+
+          <article class="central-card span-1">
+            <div class="central-icon" aria-hidden="true">
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                fill="none"
+                viewBox="0 0 24 24"
+                stroke-width="1.5"
+                stroke="currentColor"
+                class="size-6">
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  d="M10.5 6h9.75M10.5 6a1.5 1.5 0 1 1-3 0m3 0a1.5 1.5 0 1 0-3 0M3.75 6H7.5m3 12h9.75m-9.75 0a1.5 1.5 0 0 1-3 0m3 0a1.5 1.5 0 0 0-3 0m-3.75 0H7.5m9-6h3.75m-3.75 0a1.5 1.5 0 0 1-3 0m3 0a1.5 1.5 0 0 0-3 0m-9.75 0h9.75" />
+              </svg>
+            </div>
+            <h3 class="central-card-title">
+              Deterministic Rules Stay in Charge
+            </h3>
+            <p class="central-card-copy">
+              Strict software logic validates every AI output, enforces
+              permissions, and controls what gets saved or triggered next.
+            </p>
+          </article>
+
+          <article class="central-card span-1">
+            <div class="central-icon" aria-hidden="true">
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                fill="none"
+                viewBox="0 0 24 24"
+                stroke-width="1.5"
+                stroke="currentColor"
+                class="size-6">
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  d="M15.75 6a3.75 3.75 0 1 1-7.5 0 3.75 3.75 0 0 1 7.5 0ZM4.501 20.118a7.5 7.5 0 0 1 14.998 0A17.933 17.933 0 0 1 12 21.75c-2.676 0-5.216-.584-7.499-1.632Z" />
+              </svg>
+            </div>
+            <h3 class="central-card-title">Human Approval When It Matters</h3>
+            <p class="central-card-copy">
+              Important actions like sending legal documents, updating financial
+              figures, or closing cases always wait for staff sign-off.
+            </p>
+          </article>
+
+          <article class="central-card span-1">
+            <div class="central-icon" aria-hidden="true">
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                fill="none"
+                viewBox="0 0 24 24"
+                stroke-width="1.5"
+                stroke="currentColor"
+                class="size-6">
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  d="M9 12.75 11.25 15 15 9.75M21 12c0 1.268-.63 2.39-1.593 3.068a3.745 3.745 0 0 1-1.043 3.296 3.745 3.745 0 0 1-3.296 1.043A3.745 3.745 0 0 1 12 21c-1.268 0-2.39-.63-3.068-1.593a3.746 3.746 0 0 1-3.296-1.043 3.745 3.745 0 0 1-1.043-3.296A3.745 3.745 0 0 1 3 12c0-1.268.63-2.39 1.593-3.068a3.745 3.745 0 0 1 1.043-3.296 3.746 3.746 0 0 1 3.296-1.043A3.746 3.746 0 0 1 12 3c1.268 0 2.39.63 3.068 1.593a3.746 3.746 0 0 1 3.296 1.043 3.746 3.746 0 0 1 1.043 3.296A3.745 3.745 0 0 1 21 12Z" />
+              </svg>
+            </div>
+            <h3 class="central-card-title">Built for Reliability</h3>
+            <p class="central-card-copy">
+              Every automated step is logged clearly so nothing runs in a black
+              box. You get dependable systems your business can trust long term.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================================
+       SECTION 7: EMAIL-ONLY CONTACT & PROFESSIONAL FOOTER (DARK BOOKEND)
+       ======================================================================== -->
+    <footer
+      id="contact"
+      class="contact-section"
+      aria-labelledby="contact-heading">
+      <!-- Local swap: images/contact-bg.jpg -->
+      <img
+        src="https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=1800&q=85"
+        alt=""
+        aria-hidden="true"
+        class="contact-bg-photo"
+        onerror="this.style.display = 'none'" />
+      <div class="contact-wash" aria-hidden="true"></div>
+
+      <div class="container contact-inner">
+        <div class="section-head section-dark">
+          <h2 id="contact-heading" class="section-title">
+            Get in Touch by Email
+          </h2>
+          <p class="section-lead">
+            Tell us a bit about your business and what you want to build or
+            organize. We read every message and reply directly.
+          </p>
+        </div>
+
+        <!-- Single Full-Width Contact Card -->
+        <div class="contact-grid">
+          <div class="contact-card">
+            <div class="contact-card-info">
+              <div class="contact-email-display">info@x03solutions.com</div>
+              <p class="contact-card-note">
+                Send a short note about your current workflow, a problem you
+                want solved, or any questions about how we work.
+              </p>
+            </div>
+            <div class="contact-actions">
+              <a
+                href="mailto:info@x03solutions.com?subject=Inquiry%20-%20X03%20Solutions"
+                class="btn btn-write-email">
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  fill="none"
+                  viewBox="0 0 24 24"
+                  stroke-width="1.5"
+                  stroke="currentColor"
+                  class="size-6">
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    d="M21.75 6.75v10.5a2.25 2.25 0 0 1-2.25 2.25h-15a2.25 2.25 0 0 1-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0 0 19.5 4.5h-15a2.25 2.25 0 0 0-2.25 2.25m19.5 0v.243a2.25 2.25 0 0 1-1.07 1.916l-7.5 4.615a2.25 2.25 0 0 1-2.36 0L3.32 8.91a2.25 2.25 0 0 1-1.07-1.916V6.75" />
+                </svg>
+
+                <span>Write Email</span>
+              </a>
+              <button
+                type="button"
+                class="btn btn-copy-email"
+                data-copy-email="info@x03solutions.com">
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  fill="none"
+                  viewBox="0 0 24 24"
+                  stroke-width="1.5"
+                  stroke="currentColor"
+                  class="size-6">
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    d="M15.75 17.25v3.375c0 .621-.504 1.125-1.125 1.125h-9.75a1.125 1.125 0 0 1-1.125-1.125V7.875c0-.621.504-1.125 1.125-1.125H6.75a9.06 9.06 0 0 1 1.5.124m7.5 10.376h3.375c.621 0 1.125-.504 1.125-1.125V11.25c0-4.46-3.243-8.161-7.5-8.876a9.06 9.06 0 0 0-1.5-.124H9.375c-.621 0-1.125.504-1.125 1.125v3.5m7.5 10.375H9.375a1.125 1.125 0 0 1-1.125-1.125v-9.25m12 6.625v-1.875a3.375 3.375 0 0 0-3.375-3.375h-1.5a1.125 1.125 0 0 1-1.125-1.125v-1.5a3.375 3.375 0 0 0-3.375-3.375H9.75" />
+                </svg>
+
+                <span class="copy-label">Copy Address</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Integrated Footer Bar -->
+        <div class="footer-bar">
+          <div class="brand-plate">
+            <img
+              src="X03Solutions_logo.png"
+              alt="X03 Solutions"
+              class="brand-logo-img"
+              data-fallback="x03solutions_logo.png"
+              onerror="handleLogoError(this)" />
+            <svg
+              class="brand-logo-svg"
+              viewBox="0 0 250 50"
+              fill="none"
+              xmlns="http://www.w3.org/2000/svg"
+              role="img"
+              aria-label="X03 Solutions">
+              <rect x="0" y="6" width="38" height="38" fill="#0A1628" />
+              <path
+                d="M9 15L29 35M29 15L9 35"
+                stroke="#2563EB"
+                stroke-width="4.5"
+                stroke-linecap="square" />
+              <text
+                x="50"
+                y="34"
+                fill="#0A1628"
+                font-family="IBM Plex Sans, sans-serif"
+                font-size="25"
+                font-weight="700"
+                letter-spacing="-0.03em">
+                X03
+              </text>
+              <rect x="103" y="13" width="2" height="24" fill="#1D4ED8" />
+              <text
+                x="115"
+                y="32"
+                fill="#0A1628"
+                font-family="IBM Plex Sans, sans-serif"
+                font-size="18"
+                font-weight="600"
+                letter-spacing="0.11em">
+                SOLUTIONS
+              </text>
+            </svg>
+          </div>
+
+          <div class="footer-meta">
+            <span>X03 Solutions</span>
+            <span class="footer-divider" aria-hidden="true">|</span>
+            <span>&copy; 2026</span>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <script>
+      /* ========================================================================
+       IMAGE FALLBACK HANDLERS (BRAND LOGO & TECH STACK LOGOS)
+       ======================================================================== */
+      function handleLogoError(img) {
+        if (!img.dataset.triedFallback && img.dataset.fallback) {
+          img.dataset.triedFallback = "true";
+          img.src = img.dataset.fallback;
+          return;
+        }
+        img.style.display = "none";
+        var svg = img.nextElementSibling;
+        if (svg) svg.style.display = "block";
+      }
+
+      function showTechFallback(img) {
+        img.style.display = "none";
+        var fallback = img.nextElementSibling;
+        if (fallback) fallback.style.display = "block";
+      }
+
+      /* ========================================================================
+       SECTION 4 DATA: SOME SYSTEMS WE BUILT
+       ======================================================================== */
+      var SYSTEMS_DATA = {
+        realestate: {
+          title: "Real Estate CRM",
+          photo:
+            "https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&w=1200&q=85",
+          photoAlt:
+            "Modern architectural residential property representing Real Estate CRM",
+          summary:
+            "Brokerage agents used to juggle spreadsheets and chat threads to track listings, buyer inquiries, and commissions. We built one CRM where the whole team manages clients, deals, files, and payouts from start to finish.",
+          points: [
+            "Kanban deal pipeline with client notes and legal files on one screen",
+            "One-click calendar scheduling for client follow-ups",
+            "Expense tracking and automated commission calculations",
+            "Multi-year deal records with audit-ready exports",
+          ],
+        },
+
+        filemanager: {
+          title: "Central File Manager",
+          photo:
+            "https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=1200&q=85",
+          photoAlt:
+            "Secure on-premise server room representing Central File Manager",
+          summary:
+            "Teams were storing company records across scattered personal drives and sending sensitive documents through risky public links. We built a secure, localized file manager hosted directly on their own server.",
+          points: [
+            "Central file storage hosted directly on company servers",
+            "Role-based folder permissions across internal teams",
+            "Controlled external file sharing with clients",
+            "Full local ownership with no third-party lock-in",
+          ],
+        },
+
+        clinical: {
+          title: "Clinical System",
+          photo:
+            "https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?auto=format&fit=crop&w=1200&q=85",
+          photoAlt:
+            "Clean modern clinical hallway representing Integrated Clinical System",
+          summary:
+            "Clinic staff struggled with scattered patient records, misplaced diagnostic scans, and separate billing sheets. We built one unified clinical system so front-desk staff and clinicians work from the same live record.",
+          points: [
+            "Unified patient records, visit history, and clinical notes",
+            "Diagnostic reports and scans attached directly to each visit",
+            "Shared appointment queues and smooth staff handoffs",
+            "Connected visit billing and searchable multi-year archives",
+          ],
+        },
+
+        doctorpm: {
+          title: "Doctor Project Management",
+          photo:
+            "https://images.unsplash.com/photo-1576091160550-2173dba999ef?auto=format&fit=crop&w=1200&q=85",
+          photoAlt:
+            "Medical doctors collaborating on clinical milestones and case reviews",
+          summary:
+            "Physicians coordinating clinical studies and departmental handoffs found generic task apps cluttered and poorly suited to medical reviews. We built a focused project workspace around their exact review cycles.",
+          points: [
+            "Structured milestones for clinical studies and team projects",
+            "Clear peer review assignments and sign-off accountability",
+            "Protocols and case documents organized per milestone",
+            "Complete activity history for every review and update",
+          ],
+        },
+      };
+
+      /* ========================================================================
+       RENDER FUNCTION FOR SECTION 4 INTERACTIVE GRID
+       ======================================================================== */
+      function renderSystemCase(key) {
+        var data = SYSTEMS_DATA[key];
+        if (!data) return;
+
+        var photoEl = document.getElementById("sys-photo");
+        var titleEl = document.getElementById("sys-title");
+        var summaryEl = document.getElementById("sys-summary");
+        var pointsEl = document.getElementById("sys-points");
+
+        photoEl.style.opacity = "1";
+        photoEl.src = data.photo;
+        photoEl.alt = data.photoAlt;
+        titleEl.textContent = data.title;
+        summaryEl.textContent = data.summary;
+
+        pointsEl.innerHTML = data.points
+          .map(function (point) {
+            return (
+              '<li class="sys-points-item">' +
+              '<span class="sys-point-bullet" aria-hidden="true"></span>' +
+              "<span>" +
+              point +
+              "</span>" +
+              "</li>"
+            );
+          })
+          .join("");
+
+        document.querySelectorAll("[data-sys-tab]").forEach(function (btn) {
+          var isActive = btn.getAttribute("data-sys-tab") === key;
+          btn.setAttribute("aria-selected", isActive ? "true" : "false");
+        });
+      }
+
+      /* ========================================================================
+       CLIPBOARD COPY UTILITY (IFRAME-SAFE FALLBACK INCLUDED)
+       ======================================================================== */
+      function copyTextSafely(text) {
+        return new Promise(function (resolve) {
+          try {
+            var temp = document.createElement("textarea");
+            temp.value = text;
+            temp.setAttribute("readonly", "");
+            temp.style.position = "fixed";
+            temp.style.top = "-9999px";
+            temp.style.left = "-9999px";
+            document.body.appendChild(temp);
+            temp.select();
+            temp.setSelectionRange(0, temp.value.length);
+            var copied = document.execCommand("copy");
+            document.body.removeChild(temp);
+            if (copied) {
+              resolve(true);
+              return;
+            }
+          } catch (err) {
+            // Continue to clipboard API fallback
+          }
+
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard
+              .writeText(text)
+              .then(function () {
+                resolve(true);
+              })
+              .catch(function () {
+                resolve(false);
+              });
+          } else {
+            resolve(false);
+          }
+        });
+      }
+
+      /* ========================================================================
+       INITIALIZE INTERACTIONS ON DOM READY
+       ======================================================================== */
+      document.addEventListener("DOMContentLoaded", function () {
+        // Render initial active tab in Section 4
+        renderSystemCase("realestate");
+
+        // Section 4 tab switching + keyboard navigation
+        var sysTabs = Array.prototype.slice.call(
+          document.querySelectorAll("[data-sys-tab]"),
+        );
+        sysTabs.forEach(function (tab, idx) {
+          tab.addEventListener("click", function () {
+            renderSystemCase(tab.getAttribute("data-sys-tab"));
+          });
+          tab.addEventListener("keydown", function (e) {
+            if (e.key === "ArrowRight" || e.key === "ArrowLeft") {
+              e.preventDefault();
+              var nextIdx =
+                e.key === "ArrowRight"
+                  ? (idx + 1) % sysTabs.length
+                  : (idx - 1 + sysTabs.length) % sysTabs.length;
+              sysTabs[nextIdx].focus();
+              renderSystemCase(sysTabs[nextIdx].getAttribute("data-sys-tab"));
+            }
+          });
+        });
+
+        // Contact copy email address button with 2-second confirmation state
+        document.querySelectorAll("[data-copy-email]").forEach(function (btn) {
+          var timer = null;
+          var originalSvg = btn.querySelector("svg")
+            ? btn.querySelector("svg").outerHTML
+            : "";
+
+          btn.addEventListener("click", function () {
+            var email = btn.getAttribute("data-copy-email");
+            copyTextSafely(email).then(function () {
+              var labelEl = btn.querySelector(".copy-label");
+              var iconEl = btn.querySelector("svg");
+
+              if (timer) clearTimeout(timer);
+
+              btn.classList.add("is-copied");
+              if (labelEl) labelEl.textContent = "Copied";
+              if (iconEl)
+                iconEl.outerHTML =
+                  '<svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="size-6" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" /></svg>';
+
+              timer = setTimeout(function () {
+                btn.classList.remove("is-copied");
+                var currentLabel = btn.querySelector(".copy-label");
+                var currentIcon = btn.querySelector("svg");
+                if (currentLabel) currentLabel.textContent = "Copy Address";
+                if (currentIcon && originalSvg)
+                  currentIcon.outerHTML = originalSvg;
+              }, 2000);
+            });
+          });
+        });
+      });
+    </script>
+  </body>
+</html>
