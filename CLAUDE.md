@@ -10,6 +10,12 @@ Static Astro site for x03solutions: simple pages plus a Markdown blog. Hosted on
 - `npm run dev -- --background` starts the dev server in the background. Manage it with `npm run astro -- dev stop`, `... dev status`, `... dev logs`.
 - `npm run build` builds to `dist/`. `npm run preview` serves the build.
 
+## Deploy
+
+- Every push to `main` builds and publishes the site through `.github/workflows/deploy.yml` (official `withastro/action`). Watch runs in the repo's Actions tab; "Run workflow" there redeploys without a push.
+- GitHub Settings → Pages → Source is **GitHub Actions**. Custom domain comes from `public/CNAME`; `site` in `astro.config.mjs` is the domain, and there is no `base`.
+- Commit `package-lock.json`: the action uses it to install with npm.
+
 ## Docs
 
 Use the Astro MCP (`search_astro_docs`) before writing Astro code, so the code follows the current docs and not older versions. Current Astro: 7.x.
