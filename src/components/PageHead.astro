@@ -1,0 +1,14 @@
+---
+interface Props {
+  kicker?: string;
+  title: string;
+  lead: string;
+}
+
+const { kicker, title, lead } = Astro.props;
+---
+<section class="phead">
+  <div class="wrap">
+    {kicker && <span class="kicker">{kicker}</span>}<h1 set:html={title} /><p class="lead">{lead}</p>
+  </div>
+</section>

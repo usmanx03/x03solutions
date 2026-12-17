@@ -1,0 +1,41 @@
+---
+import { Image } from 'astro:assets';
+import logo from '../assets/x03-logo.png';
+import SketchButton from './SketchButton.astro';
+import { NAV, SITE } from '../site';
+
+const year = new Date().getFullYear();
+---
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="fgrid">
+      <div>
+        <Image src={logo} alt="x03solutions" width={170} densities={[1, 2]} />
+        <p>{SITE.footerLine}</p>
+      </div>
+      <div>
+        <h4>Pages</h4>
+        <ul>
+          <li><a href="/">Home</a></li>
+          {NAV.map((item) => <li><a href={item.href}>{item.label}</a></li>)}
+        </ul>
+      </div>
+      <div>
+        <h4>Say hello</h4>
+        <p>Questions about your business? We'd love to hear them.</p>
+        <SketchButton href="/contact/" label="Contact us" />
+      </div>
+      <div>
+        <h4>Legal</h4>
+        <ul>
+          <li><a href="/privacy/">Privacy policy</a></li>
+          <li><a href="/terms/">Terms of use</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="fbottom">
+      <span>© {year} x03solutions</span>
+      <span class="fhand"><svg viewBox="0 0 120 50" aria-hidden="true" fill="none" stroke="#004AAD" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 44 C 18 40, 22 30, 34 32 C 44 34, 40 44, 50 42 C 60 40, 62 30, 72 26" stroke-dasharray="2 7"/><path d="M80 26 L 116 6 L 100 42 L 92 31 Z" fill="#FFFFFF"/><path d="M92 31 L 116 6"/><path d="M92 31 L 90 40 L 97 36"/></svg><span>Less paperwork. More business.</span></span>
+    </div>
+  </div>
+</footer>

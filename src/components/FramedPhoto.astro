@@ -1,0 +1,30 @@
+---
+import type { ImageMetadata } from 'astro';
+import { Image } from 'astro:assets';
+
+interface Props {
+  src: ImageMetadata;
+  alt: string;
+  ratio: '4x3' | '3x2' | '1x1';
+  tilt: 'l' | 'r';
+  tape?: boolean;
+  position?: string;
+  sizes: string;
+  eager?: boolean;
+}
+
+const { src, alt, ratio, tilt, tape = false, position, sizes, eager = false } = Astro.props;
+---
+<div class:list={['framed', `tilt-${tilt}`]}>
+  {tape && <span class="tape"></span>}
+  <figure class:list={['photo', `r-${ratio}`, position]}>
+    <Image
+      src={src}
+      alt={alt}
+      widths={[480, 720, 960, 1280]}
+      sizes={sizes}
+      loading={eager ? 'eager' : 'lazy'}
+      fetchpriority={eager ? 'high' : 'auto'}
+    />
+  </figure>
+</div>

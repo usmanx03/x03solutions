@@ -1,0 +1,127 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHead from '../components/PageHead.astro';
+import CtaBand from '../components/CtaBand.astro';
+
+const digitalize = [
+  ['We map your process', 'How work moves through your business today, written down before anything is built.'],
+  ['A CRM built for you', 'Clients, jobs, notes and follow-ups in one place, with the fields you actually use.'],
+  ['Your records moved in', 'Old spreadsheets and paper cleaned up, brought in and checked with your team.'],
+  ['Documents you can find', 'Contracts, forms and files kept with the right client, found in seconds.'],
+  ['Tasks and dates', 'Follow-ups, renewals and due dates on one calendar, so nothing depends on memory.'],
+  ['The right access', 'Each person sees what their job needs, and every change is recorded.'],
+];
+
+const modernize = [
+  ['A data entry review', 'Every place your team enters the same thing twice, and how long it takes.'],
+  ['Documents read for you', 'Forms, emails and PDFs read automatically, with the details filled in for you.'],
+  ['Your AI, connected', 'The AI you already use can look things up in your system, and update it if you allow.'],
+  ['Tools that share', 'Your tools connected, so people stop copying from one to another.'],
+  ['Follow-ups drafted', 'Routine messages prepared from your data, waiting for a person to approve.'],
+  ['Reports on request', 'Ask for a report or an Excel file instead of building it by hand.'],
+];
+
+const outcomes = [
+  'Your whole business in one place',
+  'Your old records moved in and checked',
+  'Your AI connected, with the access you choose',
+  'Far fewer hours spent on data entry',
+  'The right access for every person',
+  'A team trained on its own real work',
+  'Simple notes on how everything works',
+  'Us, one email away after launch',
+];
+---
+<BaseLayout title="Solutions" description="Digitalize your business, or modernize what you have with AI. One system for your whole business, with your AI connected.">
+<PageHead kicker="Our solutions" title="Two starting points, one&nbsp;goal." lead="Whether you still work on paper or already use software, we end in the same place: your whole business in one system, and your AI doing the data entry." />
+
+<section class="sec peachbg" id="digitalize">
+  <div class="wrap">
+    <div class="sechead">
+      <span class="pill-path" style="color:var(--peach-ink)">If you haven't digitalized yet</span>
+      <h2>Digitalize the business.</h2>
+      <p class="lead">We replace the mix of paper, spreadsheets and inboxes with one system, built around how you already work.</p>
+    </div>
+    <div class="cols3">
+      {digitalize.map(([title, text]) => <div class="item"><h3>{title}</h3><p>{text}</p></div>)}
+    </div>
+  </div>
+</section>
+
+<section class="sec bluebg" id="modernize">
+  <div class="wrap">
+    <div class="sechead">
+      <span class="pill-path" style="color:var(--blue)">If you've already digitalized</span>
+      <h2>Modernize with AI.</h2>
+      <p class="lead">Our first question is simple: where does your team enter, copy and check data by hand? Then we take away as much of it as we can.</p>
+    </div>
+    <div class="cols3">
+      {modernize.map(([title, text]) => <div class="item"><h3>{title}</h3><p>{text}</p></div>)}
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="ai">
+  <div class="wrap split">
+    <div>
+      <span class="kicker">Your AI, connected</span>
+      <h2>Ask your business anything.</h2>
+      <p class="lead">We link your AI straight to your system. You ask in plain words, and it looks things up or does the work for you.</p>
+      <p style="margin-top:20px">It's a secure setup: your AI sees and changes only what you allow, and you can change that at any time. Claude, Gemini or another AI, it works with the one you already pay for.</p>
+    </div>
+    <figure class="connect-fig">
+      <svg class="connect" viewBox="0 0 480 540" role="img" aria-labelledby="connect-t" fill="none" stroke="#1D1B19" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" font-family="Caveat, cursive">
+        <title id="connect-t">You ask your AI a question. Your AI is linked straight to your system: documents, calendar and clients.</title>
+        <path d="M24 22 C 130 16, 260 17, 372 24 C 377 44, 377 70, 371 88 C 270 94, 150 92, 74 90 L 48 114 L 54 89 C 42 88, 32 88, 25 86 C 20 64, 20 42, 24 22 Z" fill="#EAF1FC" stroke="#004AAD"/>
+        <text x="40" y="63" font-size="27" fill="#1D1B19" stroke="none">Which clients haven't paid yet?</text>
+        <path d="M190 100 C 180 125, 206 142, 222 168"/><path d="M222 169 L 208 160 M222 169 L 223 153"/>
+        <path d="M132 176 C 200 171, 280 173, 350 177 C 354 202, 353 230, 349 256 C 280 261, 200 259, 130 255 C 126 230, 127 202, 132 176 Z" fill="#FFFFFF" stroke="#004AAD" stroke-width="3"/>
+        <text x="241" y="216" text-anchor="middle" font-size="38" fill="#004AAD" stroke="none">Your AI</text>
+        <text x="241" y="243" text-anchor="middle" font-size="21" fill="#5B5650" stroke="none">Claude, Gemini or yours</text>
+        <g stroke="#004AAD" stroke-width="3">
+          <path d="M241 259 C 239 266, 243 272, 241 279"/>
+          <path d="M241 279 C 252 279, 254 290, 253 299 C 252 309, 248 314, 241 314 C 233 314, 229 309, 229 299 C 229 289, 232 279, 241 279 Z"/>
+          <path d="M241 304 C 251 304, 253 315, 253 324 C 253 334, 249 339, 241 339 C 233 339, 229 334, 229 324 C 229 314, 232 304, 241 304 Z"/>
+          <path d="M241 339 C 243 346, 239 354, 241 362"/>
+        </g>
+        <path d="M40 364 C 160 357, 320 359, 440 365 C 446 410, 446 470, 440 520 C 320 527, 160 525, 42 519 C 35 470, 35 410, 40 364 Z" fill="#FFF1E4"/>
+        <text x="240" y="402" text-anchor="middle" font-size="34" fill="#1D1B19" stroke="none">Your system</text>
+        <path d="M94 430 L 112 429 L 118 437 L 150 436 C 151 450, 151 464, 150 478 C 131 479, 112 479, 93 478 C 92 462, 92 446, 94 430 Z"/>
+        <text x="122" y="505" text-anchor="middle" font-size="22" fill="#5B5650" stroke="none">documents</text>
+        <path d="M212 428 C 230 427, 250 427, 268 428 C 269 445, 269 462, 268 478 C 250 479, 230 479, 212 478 C 211 462, 211 445, 212 428 Z"/>
+        <path d="M212 442 C 230 441, 250 441, 268 442"/><path d="M224 421 L 224 433 M256 421 L 256 433"/>
+        <path d="M222 454 l 4 4 M236 454 l 4 4 M250 454 l 4 4 M222 466 l 4 4 M236 466 l 4 4" stroke-width="2"/>
+        <text x="240" y="505" text-anchor="middle" font-size="22" fill="#5B5650" stroke="none">calendar</text>
+        <circle cx="348" cy="442" r="8"/><circle cx="372" cy="442" r="8"/>
+        <path d="M334 476 C 336 460, 360 460, 362 476"/><path d="M358 476 C 360 460, 384 460, 386 476"/>
+        <text x="360" y="505" text-anchor="middle" font-size="22" fill="#5B5650" stroke="none">clients</text>
+      </svg>
+    </figure>
+  </div>
+</section>
+
+<section class="sec sand" id="specialist">
+  <div class="wrap">
+    <div class="sechead">
+      <span class="kicker">Built for your industry</span>
+      <h2>Some businesses need a bit more.</h2>
+      <p class="lead">We've built these before, and we'd be glad to build yours.</p>
+    </div>
+    <ul class="built">
+      <li><a href="/work/#real-estate"><h3>Real estate CRMs</h3></a><p>Clients, listings, deals, commissions and expenses in one place.</p></li>
+      <li><a href="/work/#documents"><h3>Document management</h3></a><p>Every file organised, with AI that can summarise them and tell you what needs attention.</p></li>
+      <li><a href="/work/#healthcare"><h3>Healthcare systems</h3></a><p>Clinical records and daily work in one place, built to HIPAA requirements.</p></li>
+    </ul>
+  </div>
+</section>
+
+<section class="sec" id="get">
+  <div class="wrap">
+    <div class="sechead"><span class="kicker">At the end</span><h2>What you'll have.</h2></div>
+    <ul class="checks cols2">
+      {outcomes.map((item) => <li>{item}</li>)}
+    </ul>
+  </div>
+</section>
+<CtaBand hand="Either way, we'll help." title="Not sure which starting point is yours?" text="Tell us how you work today, and we'll help you find the best place to begin." />
+</BaseLayout>

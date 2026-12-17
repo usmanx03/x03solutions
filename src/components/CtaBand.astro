@@ -1,0 +1,19 @@
+---
+import SketchButton from './SketchButton.astro';
+
+interface Props {
+  hand: string;
+  title: string;
+  text: string;
+}
+
+const { hand, title, text } = Astro.props;
+---
+<section class="cta" aria-labelledby="cta-title">
+  <div class="wrap">
+    <span class="hand">{hand}</span>
+    <h2 id="cta-title">{title}</h2>
+    <p>{text}</p>
+    <div class="actions"><SketchButton href="/contact/" label="Contact us" /></div>
+  </div>
+</section>

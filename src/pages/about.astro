@@ -1,0 +1,54 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHead from '../components/PageHead.astro';
+import CtaBand from '../components/CtaBand.astro';
+import SketchButton from '../components/SketchButton.astro';
+import FramedPhoto from '../components/FramedPhoto.astro';
+import Brand from '../components/Brand.astro';
+import founder from '../assets/photos/founder.jpg';
+import { SITE, mailto } from '../site';
+---
+<BaseLayout title="About" description="Who x03solutions is, why it matters now, how we do it, and who you'll work with.">
+<PageHead kicker="About us" title="We help businesses leave paperwork behind." lead="Who we are, why it matters now, and how we do it." />
+
+<section class="sec sand" id="story">
+  <div class="wrap narrow story">
+    <h2>Who we are</h2>
+    <p><Brand /> is a small, founder-led studio. We make the systems a business runs on, and we connect AI to them, so people can stop doing data entry and start deciding.</p>
+    <p>Again and again, we met businesses that were good at what they did and still losing ground. Not because of their product or their people, but because their information lived everywhere: spreadsheets, inboxes, paper files and the memory of a few key staff.</p>
+    <h2>Why it matters now</h2>
+    <p>For years, going digital only moved the data entry from paper to a screen. Today AI can read documents, fill in records and answer questions about a business's own data.</p>
+    <p>That changes the arithmetic. The hours your people spent on data entry can go to clients instead. The same team can serve more people, and the business grows.</p>
+    <h2>How we do it</h2>
+    <p>Slowly enough to get it right. We listen first, build in stages you can see, move your records in with the people who know them, and only then add AI where it saves real time.</p>
+  </div>
+</section>
+
+<section class="sec" id="founder">
+  <div class="wrap">
+    <div class="sechead"><span class="kicker">Who you'll talk to</span><h2>Meet the founder.</h2></div>
+    <div class="founder">
+      <FramedPhoto src={founder} alt="Portrait of Usman Zahid" ratio="1x1" tilt="r" tape sizes="(max-width: 900px) 100vw, 440px" />
+      <div>
+        <h3>{SITE.founder.name}</h3>
+        <p class="small" style="margin-top:6px">Founder, <Brand /></p>
+        <p class="big" style="margin-top:16px">Usman comes from software engineering. Today Usman helps businesses become more efficient: digitalizing how they work, automating the data entry, and putting everything in one place.</p>
+        <ul class="checks">
+          <li>Usman is your first point of contact, from the first email to handover.</li>
+          <li>Each part of your system is built by someone who knows that work well.</li>
+          <li>You can look up Usman's background on LinkedIn before you write.</li>
+        </ul>
+        <div class="actions" style="margin-top:28px">
+          <SketchButton href={mailto(SITE.founder.email)} label="Email Usman" variant="blue" />
+          <SketchButton href={SITE.founder.linkedin} label="Usman on LinkedIn" />
+        </div>
+      </div>
+    </div>
+    <div class="partners">
+      <p class="hand-note">Our experts</p>
+      <p>Usman brings in trusted people from a small network of experts when a project needs them. That way each part of your system, from the records to the AI, is handled by someone who knows that work well.</p>
+    </div>
+  </div>
+</section>
+<CtaBand hand="We're friendly, promise." title="Want to talk it through?" text="Tell us about your business. Usman reads every email and writes back." />
+</BaseLayout>

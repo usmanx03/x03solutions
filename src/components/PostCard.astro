@@ -1,0 +1,19 @@
+---
+import Arrow from './Arrow.astro';
+import { formatDate, isoDate, postUrl, type Post, type Tone } from '../lib/posts';
+
+interface Props {
+  post: Post;
+  tone: Tone;
+  big?: boolean;
+}
+
+const { post, tone, big = false } = Astro.props;
+const { title, description, pubDate, tag } = post.data;
+---
+<article class:list={['post-card', { big }, `tone-${tone}`]}>
+  <span class="post-tag">{tag}</span>
+  <h3><a href={postUrl(post)}>{title}</a></h3>
+  <p>{description}</p>
+  <div class="post-foot"><p class="post-meta"><time datetime={isoDate(pubDate)}>{formatDate(pubDate)}</time></p><span class="post-more" aria-hidden="true">Read <Arrow /></span></div>
+</article>

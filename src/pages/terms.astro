@@ -1,0 +1,31 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHead from '../components/PageHead.astro';
+import Brand from '../components/Brand.astro';
+import { SITE, mailto } from '../site';
+---
+<BaseLayout title="Terms of use" description="Terms for using the x03solutions website.">
+<PageHead title="Terms of use" lead="How this website works, and how we work with you." />
+
+<section class="sec" style="padding-top:20px">
+  <div class="wrap legal">
+    <p>Last updated: 16 December 2026</p>
+    <h2>About this website</h2>
+    <p>This website is run by <Brand />. It tells you about us and the services we offer. It isn't an offer to do a project.</p>
+    <h2>How we work with you</h2>
+    <p>We're a service business. Before any work starts, we agree with you in writing on what we'll build, the price and the timeline. Each project follows its own agreement. How we handle your data is set out in our <a href="/privacy/">privacy policy</a>.</p>
+    <h2>Examples on this site</h2>
+    <p>Examples like the to-do list on the home page or the sample conversation with an AI show how our systems are used. Results depend on each business. We work to keep everything here correct and up to date, but things change.</p>
+    <h2>HIPAA and AI tools</h2>
+    <p>HIPAA is a U.S. law. We build healthcare systems to meet its requirements. That isn't a certification, and we don't claim one. Claude, Gemini and other product names belong to their owners. When we connect your AI, that AI's own terms still apply to it.</p>
+    <h2>Our content</h2>
+    <p>The words, drawings and logo on this site belong to <Brand />. You're welcome to share links to any page. Please don't copy the content to use as your own.</p>
+    <h2>Links to other websites</h2>
+    <p>Some pages link to other websites, such as a survey we quote. We don't control them and aren't responsible for what they say.</p>
+    <h2>Using this website</h2>
+    <p>The site is provided as it is. As far as the law allows, we aren't responsible for losses that come from using it.</p>
+    <h2>Changes and questions</h2>
+    <p>We may update these terms, and the date at the top will change. Questions are welcome at <a href={mailto(SITE.email)}>{SITE.email}</a>.</p>
+  </div>
+</section>
+</BaseLayout>

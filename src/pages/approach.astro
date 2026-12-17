@@ -1,0 +1,55 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHead from '../components/PageHead.astro';
+import CtaBand from '../components/CtaBand.astro';
+---
+<BaseLayout title="How we work" description="How x03solutions works with you, from the first email to a system your team loves.">
+<PageHead kicker="How we work" title="How we work with you, step by step." lead="Simple steps and no surprises. You'll always know what's happening and what comes next." />
+
+<section class="sec sand" id="steps">
+  <div class="wrap">
+    <div class="sechead"><span class="kicker">Six steps</span><h2>From first email to a system your team loves.</h2></div>
+    <ol class="steps three">
+      <li><h3>A first conversation</h3><p>You tell us how your business runs and where the work gets stuck. If we're not the right fit, we'll say so.</p></li>
+      <li><h3>A look at your process</h3><p>We sit with the people who do the work and see what gets entered by hand, where and how often. This usually takes one to two weeks, and you get a written summary.</p></li>
+      <li><h3>A clear plan</h3><p>What we'll build, when, and the price, in writing. Including what's not included.</p></li>
+      <li><h3>Build and move in</h3><p>We build in stages you can see and try, and move your records in with the people who know them.</p></li>
+      <li><h3>Connect your AI</h3><p>Where it saves the most data entry. You choose what it can read and what it can change.</p></li>
+      <li><h3>Training and handover</h3><p>Your team learns on its own real work. You get simple notes, and we stay close.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section class="sec" id="rules">
+  <div class="wrap">
+    <div class="sechead"><span class="kicker">What we hold to</span><h2>A few simple rules.</h2></div>
+    <div class="rules">
+      <div><span class="hand">one</span><h3>Your time is for your clients.</h3><p>The system should take work off your desk, not add to it.</p></div>
+      <div><span class="hand">two</span><h3>Everything in one place.</h3><p>One place the whole team trusts, instead of five that disagree.</p></div>
+      <div><span class="hand">three</span><h3>AI does the data entry, people decide.</h3><p>Anything that sends, pays or commits stays with a person.</p></div>
+      <div><span class="hand">four</span><h3>Plain words, honest answers.</h3><p>If something won't help your business, we'll tell you before you pay for it.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec sand" id="expect">
+  <div class="wrap cols2">
+    <div><span class="kicker">From us</span><h2 style="margin-bottom:26px">What you get.</h2>
+      <ul class="checks">
+        <li>A written summary of how your business works today</li>
+        <li>What we'll build, when, and the price, before we start</li>
+        <li>Working parts to try as we build</li>
+        <li>Your records moved in and checked</li>
+        <li>Training, simple notes and support</li>
+      </ul></div>
+    <div><span class="kicker" style="color:var(--peach-ink)">From you</span><h2 style="margin-bottom:26px">What helps most.</h2>
+      <ul class="checks peach">
+        <li>One person we can check in with along the way</li>
+        <li>A little time with the people who do the work each day</li>
+        <li>A walk through how you keep your records today</li>
+        <li>Your honest view of what slows you down</li>
+      </ul></div>
+  </div>
+</section>
+<CtaBand hand="Step one is the easy part." title="Ready for step one?" text="It starts with a simple conversation about your business." />
+</BaseLayout>

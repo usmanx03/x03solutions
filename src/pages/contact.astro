@@ -1,0 +1,78 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import SketchButton from '../components/SketchButton.astro';
+import { SITE, mailto } from '../site';
+
+const mainMail = mailto(SITE.email, SITE.emailSubject);
+---
+<BaseLayout title="Contact us" description="Email x03solutions about your business. One email is enough.">
+<section class="phead contact-head">
+  <div class="wrap">
+    <div class="phone-wrap"><svg class="phone-doodle" viewBox="-40 0 280 180" aria-hidden="true" fill="none" stroke="#1D1B19" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M28 40 C 40 37, 58 37, 70 40 C 72 48, 72 56, 70 63 C 58 66, 40 66, 28 63 C 26 56, 26 48, 28 40 Z" fill="#EAF1FC"/>
+      <path d="M150 40 C 162 37, 180 37, 192 40 C 194 48, 194 56, 192 63 C 180 66, 162 66, 150 63 C 148 56, 148 48, 150 40 Z" fill="#EAF1FC"/>
+      <path d="M58 41 C 80 16, 140 16, 162 41"/><path d="M66 46 C 86 28, 134 28, 154 46"/>
+      <path d="M46 72 C 90 69, 130 69, 174 72 C 184 72, 190 79, 192 88 L 205 140 C 207 151, 200 157, 190 157 C 140 159, 80 159, 30 157 C 20 157, 13 151, 15 140 L 28 88 C 30 79, 36 72, 46 72 Z" fill="#FFF1E4"/>
+      <circle cx="110" cy="114" r="31" fill="#FFFFFF"/><circle cx="110" cy="114" r="10"/>
+      <g stroke-width="2.2"><circle cx="110" cy="92" r="4"/><circle cx="126" cy="98" r="4"/><circle cx="132" cy="114" r="4"/><circle cx="126" cy="130" r="4"/>
+      <circle cx="110" cy="136" r="4"/><circle cx="94" cy="130" r="4"/><circle cx="88" cy="114" r="4"/><circle cx="94" cy="98" r="4"/></g>
+      <path d="M16 136 C 2 132, -6 142, 0 148 C 6 154, 12 144, 4 142 C -6 140, -12 152, -6 158 C 0 164, 6 154, -2 152 C -12 150, -18 162, -12 168 C -6 174, 0 164, -8 162 C -18 160, -26 170, -32 176" stroke-width="2.4"/>
+      <path d="M36 20 l -10 -10 M24 28 l -14 -4 M184 20 l 10 -10 M196 28 l 14 -4" stroke="#004AAD" stroke-width="2.6"/>
+      <text x="214" y="14" font-family="Caveat, cursive" font-size="22" fill="#004AAD" stroke="none" transform="rotate(8 214 14)">ring ring!</text>
+    </svg><span class="contact-word">contact<svg viewBox="0 0 200 14" preserveAspectRatio="none" aria-hidden="true" fill="none" stroke="#FFD25E" stroke-width="7" stroke-linecap="round"><path d="M3 9 C 40 3, 80 3, 118 7 S 176 12, 197 5"/></svg></span></div>
+    <h1>Write to us. One email is enough.</h1>
+    <p class="lead">Tell us about your business the way you'd tell a friend. We read every email ourselves, and we'll write back.</p>
+  </div>
+</section>
+
+<section class="sec sand">
+  <div class="wrap">
+    <div class="contact-grid">
+      <div class="mailbox">
+        <span class="kicker">Our email</span>
+        <p class="addr" id="email-address">{SITE.email}</p>
+        <div class="actions">
+          <SketchButton href={mainMail} label="Write an email" variant="solid" />
+          <button class="btn-sketch" type="button" data-copy="email-address" data-status="copy-status-1"><span>Copy address</span></button>
+          <span class="copied" id="copy-status-1" role="status"></span>
+        </div>
+        <p class="small" style="margin-top:22px">If the button doesn't open your mail app, copy the address and write from your usual email.</p>
+      </div>
+      <ul class="details">
+        <li><b>Email</b><span><a href={mainMail}>{SITE.email}</a></span></li>
+        <li><b>Founder</b><span>{SITE.founder.name}<br><a href={mailto(SITE.founder.email)}>{SITE.founder.email}</a></span></li>
+        <li><b>Reply time</b><span>{SITE.replyTime}</span></li>
+        <li><b>LinkedIn</b><span><a href={SITE.founder.linkedin}>Usman on LinkedIn</a></span></li>
+      </ul>
+    </div>
+    <div class="template contact-grid">
+      <div>
+        <span class="kicker">Not sure what to write?</span>
+        <p>Answer these in your email. A rough answer is fine, and we'll ask about the rest.</p>
+        <div class="actions" style="margin-top:22px">
+          <button class="btn-sketch" type="button" data-copy="email-outline" data-status="copy-status-2"><span>Copy the questions</span></button>
+          <span class="copied" id="copy-status-2" role="status"></span>
+        </div>
+      </div>
+      <ol id="email-outline">
+        <li>What your business does, and how many people work in it.</li>
+        <li>Have you digitalized yet? Yes, no, or partly.</li>
+        <li>The software you use today, if any.</li>
+        <li>Where the most time goes on data entry, copying or searching.</li>
+        <li>Anything you'd like us to look at first.</li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<section class="sec">
+  <div class="wrap">
+    <div class="sechead"><span class="kicker">After you write</span><h2>What happens next.</h2></div>
+    <ol class="steps three">
+      <li><h3>We read and reply</h3><p>Someone who works on our projects reads your email and replies with questions or first thoughts.</p></li>
+      <li><h3>A short call, if useful</h3><p>If it helps, we talk through how your business runs today.</p></li>
+      <li><h3>A written next step</h3><p>A short summary of what we'd look at first, with no obligation.</p></li>
+    </ol>
+  </div>
+</section>
+</BaseLayout>

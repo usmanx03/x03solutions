@@ -1,0 +1,50 @@
+---
+import type { GetStaticPaths } from 'astro';
+import { render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PostCard from '../../components/PostCard.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import { formatDate, getPosts, isoDate, toneFor } from '../../lib/posts';
+
+export const getStaticPaths = (async () => {
+  const posts = await getPosts();
+  return posts.map((post) => ({
+    params: { id: post.id },
+    props: { post, allPosts: posts },
+  }));
+}) satisfies GetStaticPaths;
+
+const { post, allPosts } = Astro.props;
+const { Content } = await render(post);
+const { title, description, pubDate, tag } = post.data;
+const more = allPosts.filter((p) => p.id !== post.id).slice(0, 2);
+---
+<BaseLayout title={title} description={description} type="article">
+<section class="post-head">
+  <div class="wrap narrow">
+    <a class="back" href="/blog/"><span aria-hidden="true">←</span> All posts</a>
+    <span class:list={['post-tag', `tone-${toneFor(allPosts, post)}`]}>{tag}</span>
+    <h1>{title}</h1>
+    <p class="post-meta"><time datetime={isoDate(pubDate)}>{formatDate(pubDate)}</time></p>
+  </div>
+</section>
+<section class="sec" style="padding-top:8px">
+  <div class="wrap narrow">
+    <article class="prose">
+      <p class="post-lead">{description}</p>
+      <Content />
+    </article>
+  </div>
+</section>
+{more.length > 0 && (
+  <section class="sec sand">
+    <div class="wrap">
+      <div class="sechead"><span class="kicker">Keep reading</span><h2>More from the blog.</h2></div>
+      <div class="post-grid">
+        {more.map((p) => <PostCard post={p} tone={toneFor(allPosts, p)} />)}
+      </div>
+    </div>
+  </section>
+)}
+<CtaBand hand="Let's talk." title="Want this for your business?" text="Tell us how you work today, and we'll tell you where we'd start." />
+</BaseLayout>

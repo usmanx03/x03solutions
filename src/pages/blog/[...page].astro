@@ -1,0 +1,49 @@
+---
+import type { GetStaticPaths } from 'astro';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHead from '../../components/PageHead.astro';
+import PostCard from '../../components/PostCard.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import { getPosts, toneFor } from '../../lib/posts';
+
+export const getStaticPaths = (async ({ paginate }) => {
+  const posts = await getPosts();
+  return paginate(posts, { pageSize: 10, props: { allPosts: posts } });
+}) satisfies GetStaticPaths;
+
+const { page, allPosts } = Astro.props;
+const [first, ...rest] = page.data;
+const showBig = page.currentPage === 1 && first;
+const gridPosts = showBig ? rest : page.data;
+const pageUrl = (n: number) => (n === 1 ? '/blog/' : `/blog/${n}/`);
+const numbers = Array.from({ length: page.lastPage }, (_, i) => i + 1);
+---
+<BaseLayout title={page.currentPage === 1 ? 'Blog' : `Blog, page ${page.currentPage}`} description="Plain, practical articles from x03solutions about AI, automation and keeping your business in one place.">
+<PageHead kicker="Our blog" title="Notes on running a business from one place." lead="Plain, practical articles about AI, automation and keeping your business in one place." />
+
+<section class="sec" style="padding-top:12px">
+  <div class="wrap">
+    {showBig && <PostCard post={first} tone={toneFor(allPosts, first)} big />}
+    {gridPosts.length > 0 && (
+      <div class="post-grid">
+        {gridPosts.map((post) => <PostCard post={post} tone={toneFor(allPosts, post)} />)}
+      </div>
+    )}
+    {page.data.length === 0 && <p class="lead">New articles are on the way.</p>}
+    {page.lastPage > 1 && (
+      <nav class="pager" aria-label="Blog pages">
+        {page.url.prev
+          ? <a class="pg pg-edge" href={page.url.prev}>Newer</a>
+          : <span class="pg pg-edge" aria-disabled="true">Newer</span>}
+        {numbers.map((n) => (
+          <a class:list={['pg', { 'is-current': n === page.currentPage }]} href={pageUrl(n)} aria-current={n === page.currentPage ? 'page' : undefined}>{n}</a>
+        ))}
+        {page.url.next
+          ? <a class="pg pg-edge" href={page.url.next}>Older</a>
+          : <span class="pg pg-edge" aria-disabled="true">Older</span>}
+      </nav>
+    )}
+  </div>
+</section>
+<CtaBand hand="We read every email." title="Got a question we haven't written about?" text="Ask us about your business. One email is enough." />
+</BaseLayout>

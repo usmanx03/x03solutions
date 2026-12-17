@@ -1,0 +1,105 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHead from '../components/PageHead.astro';
+import CtaBand from '../components/CtaBand.astro';
+---
+<BaseLayout title="Our work" description="Systems x03solutions has built: a real estate CRM, a document management system with AI, and a clinical system built to HIPAA requirements.">
+<PageHead kicker="Our work" title="What we've built, and what changed." lead="A few of the systems we've built, told plainly. We name clients only with their permission." />
+
+<section class="sec" style="padding-top:24px">
+  <div class="wrap">
+    <article class="case" id="real-estate">
+      <div>
+        <span class="sector">Real estate</span>
+        <h2>One CRM for a busy real estate business</h2>
+        <p class="sub">For a real estate business in the United States</p>
+        <figure class="dash" aria-label="A sketch of the client's dashboard">
+          <div class="dash-top"><i></i><i></i><i></i><span>Dashboard</span></div>
+          <div class="tiles">
+            <div><span>Clients</span><b>645</b></div>
+            <div><span>Listings</span><b>7</b></div>
+            <div><span>Pipeline</span><b>15</b></div>
+            <div class="wide"><div><span>Commission</span><b>$634,574</b></div>
+              <svg viewBox="0 0 160 50" aria-hidden="true" fill="none" stroke="#B5532A" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 42 C 20 36, 30 40, 46 30 C 62 20, 74 28, 92 20 C 110 12, 124 16, 136 9 C 144 5, 150 6, 156 3"/></svg></div>
+          </div>
+          <div class="annivs">
+            <span class="annivs-title">Home anniversaries this week</span>
+            <ul>
+              <li><b>Emily Carter</b><span>3-year anniversary</span></li>
+              <li><b>Michael Thompson</b><span>5-year anniversary</span></li>
+            </ul>
+          </div>
+        </figure>
+      </div>
+      <div>
+        <p class="big">They used many different tools for different jobs, and wanted everything in one place.</p>
+        <dl style="margin-top:26px">
+          <div><dt>The problem</dt><dd>Clients in one app, listings in another, tasks in a third, and a separate tool just for marketing emails. Every morning started by opening all of them.</dd></div>
+          <div><dt>What we built</dt><dd><ul>
+            <li>A client list for 500 to 1,000 clients, with where they live and how to reach them</li>
+            <li>Listings, usually 10 to 13 at a time, linked to their MLS pages</li>
+            <li>A pipeline from prospect to active, pending and closed, with notes at every step</li>
+            <li>A calendar that remembers each home's anniversary, for referral emails, cleaning and maintenance</li>
+            <li>A simple to-do table with urgent, medium and low priorities and due dates</li>
+            <li>Commissions: the amount, the percentage, referral and other costs, and what each agent charges</li>
+            <li>Expenses by category, from the MLS subscription to furniture and car upkeep</li>
+            <li>One dashboard that shows all of it</li>
+            <li>Their own AI connected, so they can ask things like “which clients have been prospects too long?”</li>
+          </ul></dd></div>
+          <div><dt>What changed</dt><dd>Now they open one system in the morning. They see what to do today, add things in seconds, and spend the rest of the day meeting clients, adding listings and selling houses.</dd></div>
+        </dl>
+      </div>
+    </article>
+    <article class="case" id="documents">
+      <div>
+        <span class="sector">Document management</span>
+        <h2>A document system with AI built in</h2>
+        <p class="sub">For a company with a lot of documents</p>
+      </div>
+      <div>
+        <p class="big">They had more documents than anyone could keep track of. We built a system to manage them, with AI part of it from day one.</p>
+        <dl style="margin-top:26px">
+          <div><dt>The problem</dt><dd>Files were spread across folders and inboxes. Nobody could say how many there were, or which ones needed work.</dd></div>
+          <div><dt>What we built</dt><dd><ul>
+            <li>One place for every document, organised and easy to search</li>
+            <li>AI that summarises documents when you ask</li>
+            <li>A clear count of how many files there are, and which ones need attention</li>
+            <li>Permissions for who can see and change what</li>
+          </ul></dd></div>
+          <div><dt>What changed</dt><dd>Finding a document, or knowing what needs attention, is now a question to ask instead of a search.</dd></div>
+        </dl>
+      </div>
+    </article>
+    <article class="case" id="healthcare">
+      <div>
+        <span class="sector">Healthcare</span>
+        <h2>A clinical system for daily patient work</h2>
+        <p class="sub">For a healthcare provider</p>
+      </div>
+      <div>
+        <p class="big">A clinical system that keeps patient records and daily work in one place, built to HIPAA requirements.</p>
+        <dl style="margin-top:26px">
+          <div><dt>What we built</dt><dd><ul>
+            <li>Patient records in one place</li>
+            <li>Access by role, so each person sees only what their job needs</li>
+            <li>A record of who viewed or changed what</li>
+          </ul></dd></div>
+          <div><dt>What changed</dt><dd>Their staff work from one system for the day's patient work, and each person sees only what their job needs.</dd></div>
+        </dl>
+      </div>
+    </article>
+  </div>
+</section>
+
+<section class="sec sand">
+  <div class="wrap">
+    <div class="sechead"><span class="kicker">In every project</span><h2>Three things stay the same.</h2></div>
+    <div class="cols3">
+      <div class="item"><h3>Built around you</h3><p>Every system is shaped around how that business already works, not the other way round.</p></div>
+      <div class="item"><h3>Careful with data</h3><p>Who can see what, and a record of every change, are planned from the first day.</p></div>
+      <div class="item"><h3>People stay in charge</h3><p>AI does the data entry. Decisions and approvals stay with a person.</p></div>
+    </div>
+  </div>
+</section>
+<CtaBand hand="Your business could be next." title="Want a system like these?" text="Tell us what you'd like to stop doing by hand, and we'll tell you what we'd build first." />
+</BaseLayout>

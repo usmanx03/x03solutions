@@ -1,0 +1,43 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHead from '../components/PageHead.astro';
+import Brand from '../components/Brand.astro';
+import { SITE, mailto } from '../site';
+---
+<BaseLayout title="Privacy policy" description="How x03solutions handles personal information.">
+<PageHead title="Privacy policy" lead="What we collect, why we need it, and how we look after it." />
+
+<section class="sec" style="padding-top:20px">
+  <div class="wrap legal">
+    <p>Last updated: 16 December 2026</p>
+    <h2>Who we are</h2>
+    <p><Brand /> is a service business. We build business systems for our clients, connect their AI to them, and look after them. If you have a question about your information, email <a href={mailto(SITE.email)}>{SITE.email}</a>.</p>
+    <h2>What we collect</h2>
+    <ul>
+      <li><b>When you email us:</b> your name, email address, your business, and whatever you choose to tell us.</li>
+      <li><b>When we reach out first:</b> business contact details such as a name, role, work email and company, taken from places where businesses publish them, such as company websites and professional profiles.</li>
+      <li><b>When we work together:</b> the information we need to do the work we agreed on.</li>
+    </ul>
+    <h2>This website</h2>
+    <p>This website has no forms, no tracking cookies and no analytics. It loads its fonts from Google Fonts, so your browser connects to Google's servers when a page opens. The company that hosts the site may keep basic server logs, such as IP addresses and the pages requested, to keep it running safely.</p>
+    <h2>How we use your information</h2>
+    <p>To reply to you, to plan and deliver the work we agree on, and to tell businesses about our services. We never sell or rent personal information.</p>
+    <h2>Your data inside the systems we build</h2>
+    <p>The data in a system we build for you belongs to you. We use it only to do the work you asked for, and we look only at what that work needs. When a project ends, we agree with you what happens to it. For healthcare projects, we sign a Business Associate Agreement, the agreement HIPAA asks for.</p>
+    <h2>Who else sees it</h2>
+    <p>Only the tools we use to run our business, such as email and cloud hosting, and only as much as they need. We share information beyond that only if the law requires it.</p>
+    <h2>How long we keep it</h2>
+    <p>Only as long as it's useful for the reason we collected it, unless the law asks us to keep it longer, for example for accounts.</p>
+    <h2>Your choices</h2>
+    <ul>
+      <li>Ask us what we hold about you, and we'll tell you.</li>
+      <li>Ask us to correct it or delete it.</li>
+      <li>If we emailed you first and you'd rather not hear from us, reply “unsubscribe” and we'll stop.</li>
+    </ul>
+    <h2>Keeping it safe</h2>
+    <p>We limit who can see information to the people who need it, and we take care with the accounts and devices we use. If something ever goes wrong with your data, we'll tell you.</p>
+    <h2>Changes</h2>
+    <p>If we change this policy, we'll update it here and change the date at the top.</p>
+  </div>
+</section>
+</BaseLayout>

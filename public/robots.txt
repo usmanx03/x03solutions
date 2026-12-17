@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://x03solutions.com/sitemap-index.xml

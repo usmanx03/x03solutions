@@ -1,0 +1,12 @@
+---
+import Arrow from './Arrow.astro';
+
+interface Props {
+  href: string;
+  label: string;
+  variant?: 'solid' | 'peach' | 'blue';
+}
+
+const { href, label, variant } = Astro.props;
+---
+<a class:list={['btn-sketch', variant]} href={href}><span>{label}</span><Arrow /></a>

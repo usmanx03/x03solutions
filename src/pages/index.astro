@@ -1,0 +1,134 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import SketchButton from '../components/SketchButton.astro';
+import FramedPhoto from '../components/FramedPhoto.astro';
+import CtaBand from '../components/CtaBand.astro';
+import hero from '../assets/photos/hero.jpg';
+import paper from '../assets/photos/paper.jpg';
+import calm from '../assets/photos/calm.jpg';
+
+const forkArrow = 'M236 6 C 228 30, 204 44, 176 50 C 150 56, 140 76, 156 84 C 172 92, 182 70, 162 62 C 130 50, 92 72, 70 96 C 56 111, 46 124, 38 140';
+const pathSizes = '(max-width: 900px) 100vw, 520px';
+---
+<BaseLayout description="x03solutions puts your business in one place and connects your AI to it, so your team spends less time on data entry and more time with clients.">
+<section class="hero">
+  <div class="wrap">
+    <div>
+      <span class="kicker">Hello, business owner.</span>
+      <h1>A business that stays on paper slowly fades away.</h1>
+      <p class="lead">Digitalize now. We put your clients, documents and daily work in <span class="scribble">one place<svg viewBox="0 0 200 14" preserveAspectRatio="none" aria-hidden="true" fill="none" stroke="#FFD25E" stroke-width="7" stroke-linecap="round"><path d="M3 9 C 40 3, 80 3, 118 7 S 176 12, 197 5"/></svg></span>, so you can get back to running the business.</p>
+      <div class="actions"><SketchButton href="/contact/" label="Talk to us about your business" variant="solid" /></div>
+    </div>
+    <div class="hero-photo">
+      <FramedPhoto src={hero} alt="A smiling office worker at a desk, holding a sheet of paper beside a laptop" ratio="4x3" tilt="r" tape position="pos-hero" sizes="(max-width: 900px) 560px, 540px" eager />
+    </div>
+  </div>
+</section>
+
+<section class="fork" id="fork" aria-labelledby="q-title">
+  <div class="question wrap">
+    <h2 id="q-title">Have you digitalized yet?</h2>
+    <div class="choices"><a class="no" href="#no">Not yet</a><a class="yes" href="#yes">Yes, we have</a></div>
+  </div>
+  <div class="arrows">
+    <svg class="a-no" viewBox="0 0 250 150" aria-hidden="true" fill="none" stroke="#B5532A" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d={forkArrow}/><path d="M38 141 L 33 118 M38 141 L 58 129"/></svg>
+    <svg class="a-yes" viewBox="0 0 250 150" aria-hidden="true" fill="none" stroke="#004AAD" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d={forkArrow}/><path d="M38 141 L 33 118 M38 141 L 58 129"/></svg>
+  </div>
+  <div class="paths">
+    <div class="path path-no" id="no">
+      <div class="inner">
+        <div class="tagline"><svg class="m-arrow" viewBox="0 0 48 44" aria-hidden="true" fill="none" stroke="#B5532A" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3 C 4 19, 13 33, 38 35"/><path d="M29 28 L 39 35 L 30 42"/></svg><span class="tag">Not yet? Good, let's start.</span></div>
+        <h3>We'll take the paper off your desk.</h3>
+        <p class="stat-note"><span class="tape"></span><b>9+ hours</b> a week go on moving data by hand, according to a July 2025 survey of 500 U.S. professionals by Parseur, a company that sells document automation. <a href="https://parseur.com/blog/manual-data-entry-report">Read the survey</a></p>
+        <p class="big">We learn how your business runs, then build one system around it. Your records move in, your team learns it, and nothing gets lost again.</p>
+        <FramedPhoto src={paper} alt="Two colleagues at a desk piled high with paper files" ratio="3x2" tilt="l" sizes={pathSizes} />
+        <ul class="checks">
+          <li>Every client in one place</li>
+          <li>Documents you can find in seconds</li>
+          <li>Tasks and dates you can't forget</li>
+          <li>A system that fits how you already work</li>
+        </ul>
+        <div class="path-go"><SketchButton href="/solutions/#digitalize" label="How we digitalize a business" variant="peach" /></div>
+      </div>
+    </div>
+    <div class="path path-yes" id="yes">
+      <div class="inner">
+        <div class="tagline"><svg class="m-arrow" viewBox="0 0 48 44" aria-hidden="true" fill="none" stroke="#004AAD" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3 C 4 19, 13 33, 38 35"/><path d="M29 28 L 39 35 L 30 42"/></svg><span class="tag">Already digitalized? Nice.</span></div>
+        <h3>Now let's stop the data entry.</h3>
+        <p class="big">Data entry should not be a skill your business depends on. We connect your AI to the tools you already use, so it reads, fills and files while your people check and decide.</p>
+        <FramedPhoto src={calm} alt="A relaxed office worker leaning back in a chair, on the phone" ratio="3x2" tilt="r" sizes={pathSizes} />
+        <ul class="checks">
+          <li>Ask your business questions in plain words</li>
+          <li>Documents read and filed for you</li>
+          <li>Follow-ups drafted, waiting for your OK</li>
+          <li>Your tools finally talking to each other</li>
+        </ul>
+        <div class="path-go"><SketchButton href="/solutions/#modernize" label="How we add AI to what you have" variant="blue" /></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec">
+  <div class="wrap split">
+    <div>
+      <span class="kicker">Here's the idea</span>
+      <h2>Same team. Less data entry. More clients.</h2>
+      <p class="lead">Right now your people spend hours on data entry: client details, invoices, the same address entered in three places. Let AI handle the data entry, and the same people spend that time on the work that grows your business. More clients, more sales, more profit.</p>
+    </div>
+    <figure class="notepad" aria-label="A to-do list. The data entry jobs are crossed out because AI handles them now. The jobs with clients are left.">
+      <span class="tape"></span>
+      <p class="np-title">Today's list</p>
+      <ul class="np-typing">
+        <li><span class="x">Type new client details into the CRM</span></li>
+        <li><span class="x">Copy invoice numbers into the spreadsheet</span></li>
+        <li><span class="x">Enter the same address in three places</span></li>
+        <li><span class="x">Update the weekly report by hand</span></li>
+      </ul>
+      <p class="np-ai"><svg viewBox="0 0 40 46" aria-hidden="true" fill="none" stroke="#004AAD" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M34 42 C 18 40, 10 30, 12 6"/><path d="M4 14 L 12 5 L 20 13"/></svg><span>AI handles the data entry now</span></p>
+      <ul class="np-clients">
+        <li>Call back yesterday's new leads</li>
+        <li>Meet two new clients</li>
+        <li>Close this week's deals</li>
+      </ul>
+      <p class="np-foot">Same team, more time for the work that matters.</p>
+    </figure>
+  </div>
+</section>
+
+<section class="sec sand">
+  <div class="wrap split flip">
+    <div>
+      <span class="kicker">Ask, don't search</span>
+      <h2>Talk to your business like you talk to a colleague.</h2>
+      <p class="lead">Once everything is in one place, your AI can understand it. Claude, Gemini or whichever you use: ask a question, and it finds the answer and prepares the work.</p>
+      <div class="actions"><SketchButton href="/solutions/#ai" label="How we connect your AI" /></div>
+    </div>
+    <div>
+      <div class="chat" aria-label="Example conversation with your AI">
+        <div class="bubble me"><span class="who">You</span>Which clients closed with us this quarter, and what commission did each bring in?</div>
+        <div class="bubble ai"><span class="who">Your AI</span>11 clients closed this quarter, with $48,200 in commission. The biggest was the Maple Street sale.</div>
+        <div class="bubble me"><span class="who">You</span>Put them in an Excel file so I can share it with the finance team.</div>
+        <div class="bubble ai"><span class="who">Your AI</span>Done. <span class="file">Q4-closings.xlsx</span> has all 11, with client, address, sale price and commission.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec">
+  <div class="wrap">
+    <div class="sechead">
+      <span class="kicker">How it goes</span>
+      <h2>Four simple steps.</h2>
+    </div>
+    <ol class="steps">
+      <li><h3>We listen and plan</h3><p>We learn how your business runs, and agree on a plan together.</p></li>
+      <li><h3>We build</h3><p>One system shaped around you, with your records moved in.</p></li>
+      <li><h3>We connect your AI</h3><p>It takes over the data entry. You approve what matters.</p></li>
+      <li><h3>We stay with you</h3><p>Your team learns on real work, and we're here when you need us.</p></li>
+    </ol>
+    <div class="actions"><SketchButton href="/approach/" label="See how we work" /></div>
+  </div>
+</section>
+<CtaBand hand="Let's talk." title="Ready to put your business in one place?" text="Tell us a little about how you work today, and let's make it simpler together." />
+</BaseLayout>

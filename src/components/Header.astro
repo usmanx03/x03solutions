@@ -1,0 +1,22 @@
+---
+import { Image } from 'astro:assets';
+import logo from '../assets/x03-logo.png';
+import { NAV } from '../site';
+
+const path = Astro.url.pathname.endsWith('/') ? Astro.url.pathname : `${Astro.url.pathname}/`;
+const isCurrent = (href: string) => path === href || (href === '/blog/' && path.startsWith('/blog/'));
+---
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="/" aria-label="x03solutions home"><Image src={logo} alt="x03solutions" width={190} densities={[1, 2]} loading="eager" /></a>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav"><span>Menu</span></button>
+    <nav class="nav" id="site-nav" aria-label="Main">
+      <ul>
+        {NAV.map((item) => (
+          <li><a href={item.href} aria-current={isCurrent(item.href) ? 'page' : undefined}>{item.label}</a></li>
+        ))}
+        <li><a href="/contact/" class="nav-cta" aria-current={isCurrent('/contact/') ? 'page' : undefined}>Contact us</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
