@@ -15,6 +15,9 @@ Static Astro site for x03solutions: simple pages plus a Markdown blog. Hosted on
 - Every push to `main` builds and publishes the site through `.github/workflows/deploy.yml` (official `withastro/action`). Watch runs in the repo's Actions tab; "Run workflow" there redeploys without a push.
 - GitHub Settings → Pages → Source is **GitHub Actions**. Custom domain comes from `public/CNAME`; `site` in `astro.config.mjs` is the domain, and there is no `base`.
 - Commit `package-lock.json`: the action uses it to install with npm.
+- The same workflow auto-publishes the blog: it wakes hourly from 09:17 to 18:17 Pakistan time and runs `scripts/publish-draft.mjs`, which publishes one random `draft: true` post about once a week (random day and hour, at least 3 days apart), commits it as `github-actions[bot]`, then builds and deploys. Runs that publish nothing skip the build.
+- Actions → Deploy to GitHub Pages → Run workflow: tick "publish now" to publish one random draft immediately; leave it unticked to just redeploy.
+- The bot commits to `main`, so always `git pull` before pushing.
 
 ## Docs
 
@@ -38,8 +41,11 @@ Use the Astro MCP (`search_astro_docs`) before writing Astro code, so the code f
 
 1. Add `src/content/blog/<slug>.md`. The file name is the URL and must never change once a post is live.
 2. Front matter (these fields only): `title`, `description` (lead, card text and meta description), `pubDate` (YYYY-MM-DD), `tag`, `draft`.
-3. Only `draft: false` publishes. `draft: true`, or no `draft:` line, keeps the post hidden everywhere: dev server, live build, RSS and sitemap. The dev server shows exactly what goes live.
-4. To publish: set `draft: false`, set `pubDate` to the publish date, push.
+3. Only `draft: false` is live. Hidden posts are hidden everywhere: dev server, live build, RSS and sitemap. The dev server shows exactly what goes live.
+   - `draft: false`: live.
+   - `draft: true`: finished and queued. The weekly robot picks one at random, sets `draft: false` and `pubDate` to that day. Queued posts still need some `pubDate` (any date) to pass the build; the robot overwrites it.
+   - No `draft:` line: work in progress. Hidden, and never auto-published.
+4. To publish by hand instead: set `draft: false`, set `pubDate`, push. That counts as the week's post.
 5. Keep it simple: no images, no authors, no extra fields. Card colours alternate blue and peach by position in the list.
 
 ## Design rules (from the design guide)

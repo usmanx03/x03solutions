@@ -3,7 +3,14 @@ name: Deploy to GitHub Pages
 on:
   push:
     branches: [main]
+  schedule:
+    - cron: '17 4-13 * * *' # hourly, 09:17 to 18:17 Pakistan time
   workflow_dispatch:
+    inputs:
+      publish_now:
+        description: Publish one random draft post now
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -11,17 +18,52 @@ permissions:
   id-token: write
 
 jobs:
+  publish:
+    if: github.event_name == 'schedule' || inputs.publish_now
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    outputs:
+      published: ${{ steps.pick.outputs.published }}
+      sha: ${{ steps.commit.outputs.sha }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+      - name: Pick a draft post
+        id: pick
+        run: node scripts/publish-draft.mjs ${{ inputs.publish_now && '--now' || '' }}
+      - name: Commit and push
+        id: commit
+        if: steps.pick.outputs.published == 'true'
+        env:
+          FILE: ${{ steps.pick.outputs.file }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -am "Publish blog post: $FILE"
+          git pull --rebase
+          git push
+          echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+
   build:
+    needs: publish
+    if: ${{ !cancelled() && (github.event_name == 'push' || (github.event_name == 'workflow_dispatch' && !inputs.publish_now) || needs.publish.outputs.published == 'true') }}
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
         uses: actions/checkout@v7
+        with:
+          ref: ${{ needs.publish.outputs.sha || github.sha }}
       - name: Install, build and upload
         uses: withastro/action@v6
 
   deploy:
     needs: build
+    if: ${{ !cancelled() && needs.build.result == 'success' }}
     runs-on: ubuntu-latest
+    concurrency:
+      group: pages
+      cancel-in-progress: false
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
