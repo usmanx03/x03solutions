@@ -17,7 +17,8 @@ Static Astro site for x03solutions: simple pages plus a Markdown blog. Hosted on
 - Commit `package-lock.json`: the action uses it to install with npm.
 - The same workflow auto-publishes the blog: it wakes hourly from 09:17 to 18:17 Pakistan time and runs `scripts/publish-draft.mjs`, which publishes one random `draft: true` post about once a week (random day and hour, at least 3 days apart), commits it as `github-actions[bot]`, then builds and deploys. Runs that publish nothing skip the build.
 - Actions → Deploy to GitHub Pages → Run workflow: tick "publish now" to publish one random draft immediately; leave it unticked to just redeploy.
-- The bot commits to `main`, so always `git pull` before pushing.
+- The bot commits to `main` as `content(blog): publish <slug>`, so always `git pull` before pushing.
+- Commit messages follow Conventional Commits: `feat:` new feature, `fix:` bug fix, `docs:` documentation, `chore:` upkeep, `ci:` workflow changes, and our own `content(blog):` for adding, editing or publishing posts.
 
 ## Docs
 
@@ -61,8 +62,23 @@ Use the Astro MCP (`search_astro_docs`) before writing Astro code, so the code f
 
 - Write the name as **x03solutions**: x03 in blue, solutions in black (`<Brand />` in page text).
 - Few, short sentences. Speak like a person.
-- Say "data entry", never "typing". Say "digitalize", never "digitize".
-- Never invent testimonials, numbers or people.
-- No jargon (no MCP, payment gateways, security talk beyond "you decide what your AI can see and change").
+- Never invent testimonials, numbers or people. Every statistic names its source (who, which survey or study, which year).
+- No jargon. The only security line is "you decide what your AI can see and change".
 - Contact details only on the Contact page, and the founder's email on About.
 - Blog: useful information in plain words, not marketing; plain titles; no author shown; the blog speaks as x03solutions.
+
+### Words to use and avoid
+
+Check every new page and post against this list before it goes live (`draft: true` posts publish without another review).
+
+| Avoid                                                                                                                                      | Use instead                                                                        |
+| ------------------------------------------------------------------------------------------------------------------------------------------ | ---------------------------------------------------------------------------------- |
+| typing, type in, typed (about work)                                                                                                        | data entry, enter, fill in. "Typing" is fine only for someone writing a message.   |
+| digitize, digitization                                                                                                                     | digitalize                                                                         |
+| MCP, Model Context Protocol, API, integration layer                                                                                        | "connect your AI to your system", "a common way for AI to connect to software"     |
+| ROI                                                                                                                                        | "what it's worth", "what it returns"                                               |
+| payment gateway, webhook, SaaS, stack, backend                                                                                             | say what it does in plain words                                                    |
+| SME(s)                                                                                                                                     | small and medium-sized businesses, small business                                  |
+| digital transformation (our own voice)                                                                                                     | changing how the business works. Fine when quoting a study that uses the term.     |
+| seamless, leverage, robust, cutting-edge, game-changer, revolutionize, empower, unlock, synergy, streamline, solution(s) as a generic noun | plain verbs: works, uses, saves, helps, connects. The "Solutions" page name stays. |
+| X03 Solutions, X03, x03 solutions                                                                                                          | x03solutions                                                                       |
