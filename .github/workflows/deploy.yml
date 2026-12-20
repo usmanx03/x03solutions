@@ -4,7 +4,7 @@ on:
   push:
     branches: [main]
   schedule:
-    - cron: '17 4-13 * * *' # hourly, 09:17 to 18:17 Pakistan time
+    - cron: '18 4-13 * * *'
   workflow_dispatch:
     inputs:
       publish_now:
