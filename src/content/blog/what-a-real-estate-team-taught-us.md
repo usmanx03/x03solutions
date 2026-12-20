@@ -1,9 +1,9 @@
 ---
 title: "Five things a real estate team taught us about software"
 description: "Lessons from building one CRM for a busy real estate business, and why they apply to almost any small business."
-pubDate: 2027-03-02
+pubDate: 2026-12-20
 tag: "Stories"
-draft: true
+draft: false
 ---
 
 Some projects teach you more than others. One of our favourites was a CRM we built for a busy real estate business in the United States. On paper it was a straightforward job. In practice it changed how we think about building systems for any small business.
